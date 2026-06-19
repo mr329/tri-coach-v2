@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Coach · Mehdi · Jun 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0f0f0f;--surface:#1a1a1a;--surface2:#222222;
+  --border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.15);
+  --teal:#00d4aa;--teal2:#00b899;--teal-glow:rgba(0,212,170,0.1);
+  --amber:#f0a500;--red:#e05252;--green:#3dd68c;--purple:#9b7fff;
+  --t1:#f0f0f0;--t2:#888888;--t3:#444444;
+  --r:14px;--r-sm:9px
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--t1);font-family:-apple-system,'SF Pro Text','Helvetica Neue',sans-serif;font-size:15px;line-height:1.55;min-height:100vh;padding-bottom:110px}
+
+/* TOP BAR */
+.topbar{position:sticky;top:0;z-index:200;background:rgba(15,15,15,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 18px 0}
+.topbar-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.topbar-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3)}
+.topbar-name{font-size:18px;font-weight:700;color:var(--t1);line-height:1.2;margin-top:2px}
+.pill{display:flex;align-items:center;gap:6px;background:var(--teal-glow);border:1px solid rgba(0,212,170,0.2);border-radius:100px;padding:5px 13px;font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;flex-shrink:0}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pa 2s infinite}
+@keyframes pa{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* PRIMARY TABS */
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:8px 15px 12px;font-size:13px;font-weight:500;color:var(--t3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:color 0.15s,border-color 0.15s;white-space:nowrap}
+.tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* PAGES */
+.page{display:none;padding:18px 16px 0}
+.page.active{display:block}
+
+/* SUB-TABS (inside Run / Swim pages) */
+.subtabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.stab{font-size:12px;font-weight:600;padding:6px 14px;border-radius:100px;border:1px solid var(--border2);background:none;color:var(--t3);cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.stab.active{background:var(--teal-glow);border-color:rgba(0,212,170,0.3);color:var(--teal)}
+.subpage{display:none}
+.subpage.active{display:block}
+
+/* POEM */
+.poem{background:var(--surface);border:1px solid var(--border);border-left:2px solid var(--teal2);border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.poem-tag{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.poem-body{font-family:Georgia,serif;font-size:14px;font-style:italic;line-height:1.85;color:#b8cfe8}
+.poem-farsi{font-family:Georgia,serif;font-size:13px;font-style:italic;line-height:1.85;color:var(--t3);margin-top:8px;direction:rtl}
+.poem-attr{font-size:11px;color:var(--t3);text-align:right;margin-top:8px}
+
+/* STAT ROW */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:13px 10px;text-align:center}
+.stat-val{font-size:22px;font-weight:700;line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3)}
+.stat-sub{font-size:11px;color:var(--t2);margin-top:3px}
+.c-teal{color:var(--teal)}.c-amber{color:var(--amber)}.c-red{color:var(--red)}.c-green{color:var(--green)}.c-purple{color:var(--purple)}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);margin-bottom:12px}
+
+/* NOTICE */
+.notice{border-radius:var(--r-sm);padding:12px 14px;margin-bottom:10px;font-size:13px;line-height:1.55;display:flex;gap:10px;align-items:flex-start}
+.ni{flex-shrink:0;font-size:16px;margin-top:1px}
+.notice b{display:block;font-weight:700;margin-bottom:2px}
+.n-red{background:rgba(224,82,82,0.08);border:1px solid rgba(224,82,82,0.2);color:#ffb3b3}
+.n-amber{background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.2);color:#fcd87a}
+.n-green{background:rgba(61,214,140,0.08);border:1px solid rgba(61,214,140,0.2);color:#9fefcc}
+.n-teal{background:var(--teal-glow);border:1px solid rgba(0,212,170,0.2);color:#7ffce6}
+
+/* LOAD BARS */
+.load-row{margin-bottom:12px}
+.load-meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.load-name{color:var(--t2)}.load-num{font-weight:700;color:var(--t1)}
+.load-track{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.load-fill{height:100%;border-radius:3px}
+
+/* SESSION TABLE */
+.stbl{width:100%;font-size:13px;border-collapse:collapse}
+.stbl th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--t3);padding:0 8px 8px 0;border-bottom:1px solid var(--border);text-align:left}
+.stbl td{padding:9px 8px 9px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--t2);vertical-align:middle}
+.stbl td:first-child{color:var(--t1);font-weight:500;white-space:nowrap}
+.stbl tr:last-child td{border-bottom:none}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px}
+.tag-red{background:rgba(224,82,82,0.15);color:#ff9999}
+.tag-green{background:rgba(61,214,140,0.12);color:#7ffcc4}
+.tag-muted{background:rgba(255,255,255,0.06);color:var(--t3)}
+.tag-amber{background:rgba(240,165,0,0.12);color:#fcd87a}
+
+/* SCORE GRID */
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.score-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px}
+.score-sport{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.score-track{height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.score-fill{height:100%;border-radius:3px}
+.score-num{font-size:24px;font-weight:700;line-height:1}
+.score-num span{font-size:13px;font-weight:400;color:var(--t3)}
+.score-note{font-size:11px;color:var(--t2);margin-top:5px;line-height:1.5}
+
+/* DAY CARDS */
+.day{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.day-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border)}
+.day-name{font-size:14px;font-weight:700;color:var(--t1)}
+.day-date{font-size:11px;color:var(--t3);margin-top:1px}
+.dbadge{font-size:10px;font-weight:700;letter-spacing:0.06em;padding:4px 10px;border-radius:100px}
+.db-rest{background:rgba(255,255,255,0.05);color:var(--t3)}
+.db-swim{background:rgba(0,212,170,0.12);color:#7ffce6}
+.db-run{background:rgba(61,214,140,0.12);color:#9fefcc}
+.db-bike{background:rgba(240,165,0,0.12);color:#fcd87a}
+.db-multi{background:rgba(155,127,255,0.15);color:#c4a3ff}
+.day-body{padding:14px}
+.day-session{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:5px}
+.day-detail{font-size:13px;color:var(--t2);line-height:1.6}
+.day-flag{font-size:12px;color:var(--amber);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.day-rest{padding:14px;font-size:13px;color:var(--t3);font-style:italic}
+
+/* SWIM SET */
+.swim-set{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.swim-set:last-child{border-bottom:none}
+.sphase{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);width:64px;flex-shrink:0;padding-top:2px}
+.sdesc{flex:1;font-size:13px;color:var(--t1)}
+.sdesc small{display:block;font-size:11px;color:var(--t2);margin-top:3px;line-height:1.5}
+.sm{font-size:12px;font-weight:700;color:var(--teal);text-align:right;width:46px;flex-shrink:0;padding-top:2px}
+.swim-total{background:rgba(0,212,170,0.05);margin:8px -2px -2px;padding:10px 2px;border-radius:0 0 var(--r-sm) var(--r-sm)}
+
+/* RUN PLAN ROWS */
+.run-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.run-row:last-child{border-bottom:none}
+.run-phase{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);width:72px;flex-shrink:0;padding-top:2px}
+.run-desc{flex:1;font-size:13px;color:var(--t1)}
+.run-desc small{display:block;font-size:11px;color:var(--t2);margin-top:3px;line-height:1.5}
+.run-km{font-size:12px;font-weight:700;color:var(--green);text-align:right;width:46px;flex-shrink:0;padding-top:2px}
+.run-total{background:rgba(61,214,140,0.05);margin:8px -2px -2px;padding:10px 2px;border-radius:0 0 var(--r-sm) var(--r-sm)}
+
+/* NUTRITION */
+.nut-row{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);gap:12px}
+.nut-row:last-child{border-bottom:none}
+.nut-name{font-size:13px;color:var(--t2);flex-shrink:0}
+.nut-val{font-size:13px;color:var(--t1);font-weight:500;text-align:right}
+
+/* KNEE */
+.knee-banner{display:flex;align-items:center;gap:16px;background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.2);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.knee-icon{font-size:36px;flex-shrink:0}
+.knee-lbl{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
+.knee-status{font-size:22px;font-weight:700;color:var(--amber)}
+.knee-sub{font-size:12px;color:var(--t2);margin-top:2px}
+.proto-item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.proto-item:last-child{border-bottom:none}
+.proto-n{width:22px;height:22px;border-radius:50%;background:var(--teal-glow);border:1px solid rgba(0,212,170,0.2);color:var(--teal);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.proto-n.danger{background:rgba(224,82,82,0.1);border-color:rgba(224,82,82,0.2);color:var(--red)}
+.proto-text{font-size:13px;color:var(--t2);line-height:1.55}
+
+/* ONE THING */
+.one-thing{background:var(--surface);border:1px solid rgba(0,212,170,0.2);border-top:2px solid var(--teal);border-radius:var(--r);padding:20px;margin-bottom:12px}
+.ot-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.ot-text{font-family:Georgia,serif;font-size:16px;line-height:1.65;color:var(--t1)}
+
+/* RACES */
+.race-item{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.race-item:last-child{border-bottom:none}
+.race-date{font-size:11px;color:var(--t3);margin-bottom:2px}
+.race-name{font-size:14px;font-weight:600;color:var(--t1)}
+.race-target{font-size:12px;color:var(--t2);margin-top:2px}
+.rbadge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;flex-shrink:0;margin-left:8px}
+.rb-done{background:rgba(240,165,0,0.12);color:#fcd87a}
+.rb-ok{background:rgba(61,214,140,0.12);color:#9fefcc}
+.rb-warn{background:rgba(240,165,0,0.12);color:#fcd87a}
+.rb-a{background:rgba(0,212,170,0.15);border:1px solid rgba(0,212,170,0.25);color:var(--teal)}
+
+/* ════════════════════════════════
+   SEASON SNAPSHOT (17-week grid)
+   ════════════════════════════════ */
+.season-intro{font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:16px}
+.wk-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;cursor:pointer;transition:border-color 0.15s}
+.wk-card:active{border-color:var(--border2)}
+.wk-card.current{border-color:rgba(0,212,170,0.35)}
+.wk-card.race-week{border-color:rgba(240,165,0,0.3)}
+.wk-card.a-race{border-color:rgba(0,212,170,0.5)}
+.wk-head{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.wk-num{font-size:10px;font-weight:700;color:var(--t3);letter-spacing:0.06em;width:44px;flex-shrink:0}
+.wk-dates{font-size:12px;color:var(--t2);flex:1}
+.wk-theme{font-size:13px;font-weight:600;color:var(--t1);flex:1}
+.wk-badges{display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.wk-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px}
+.wb-now{background:rgba(0,212,170,0.18);color:var(--teal);border:1px solid rgba(0,212,170,0.3)}
+.wb-race{background:rgba(240,165,0,0.15);color:#fcd87a}
+.wb-arace{background:rgba(0,212,170,0.15);color:var(--teal);border:1px solid rgba(0,212,170,0.3)}
+.wb-rec{background:rgba(155,127,255,0.12);color:#c4a3ff}
+.wb-build{background:rgba(61,214,140,0.1);color:#9fefcc}
+.wb-peak{background:rgba(224,82,82,0.1);color:#ffb3b3}
+.wb-taper{background:rgba(0,212,170,0.1);color:var(--teal)}
+
+/* Expandable body */
+.wk-body{display:none;padding:0 14px 14px;border-top:1px solid var(--border)}
+.wk-body.open{display:block}
+.wk-pills{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 10px}
+.wk-pill{font-size:11px;padding:4px 10px;border-radius:100px;border:1px solid var(--border2);color:var(--t2)}
+.wk-focus{font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:10px}
+.wk-sessions{font-size:12px;color:var(--t3);line-height:1.7}
+.wk-sessions span{color:var(--t1)}
+.wk-chevron{font-size:14px;color:var(--t3);transition:transform 0.2s;margin-left:6px}
+.wk-card.open .wk-chevron{transform:rotate(180deg)}
+
+/* PHASE BANNER */
+.phase-row{display:flex;align-items:center;justify-content:space-between;background:var(--teal-glow);border:1px solid rgba(0,212,170,0.15);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:14px}
+.phase-name{font-size:15px;font-weight:700;color:var(--teal)}
+.phase-lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px}
+.phase-drop{font-size:20px;font-weight:700;color:var(--teal)}
+
+/* CHAT FAB */
+#fab{position:fixed;bottom:24px;right:20px;z-index:500;width:56px;height:56px;border-radius:50%;background:var(--teal2);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,184,153,0.35);transition:transform 0.15s}
+#fab:active{transform:scale(0.9)}
+
+/* CHAT DRAWER */
+#chat-drawer{position:fixed;inset:0;z-index:600;display:none;flex-direction:column;background:var(--bg)}
+#chat-drawer.open{display:flex}
+.chat-hdr{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--surface);flex-shrink:0}
+.chat-av{width:38px;height:38px;border-radius:50%;background:var(--teal2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.chat-hname{font-size:15px;font-weight:700;color:var(--t1)}
+.chat-hsub{font-size:11px;color:var(--teal)}
+.chat-close{margin-left:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.06);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--t2)}
+#chat-msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px}
+#chat-msgs::-webkit-scrollbar{width:3px}
+#chat-msgs::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.msg-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:2px}
+.msg-av.ai{background:var(--teal2);font-size:15px}
+.msg-av.user{background:rgba(255,255,255,0.08);color:var(--t2)}
+.msg-bubble{max-width:82%;padding:10px 13px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg.ai .msg-bubble{background:var(--surface2);border:1px solid var(--border);border-radius:12px 12px 12px 3px;color:#c0d8f2}
+.msg.user .msg-bubble{background:rgba(0,212,170,0.12);border:1px solid rgba(0,212,170,0.18);border-radius:12px 12px 3px 12px;color:var(--t1)}
+.quick-wrap{padding:8px 14px 6px;display:flex;flex-wrap:wrap;gap:7px;flex-shrink:0}
+.qp{font-size:12px;padding:6px 12px;border-radius:100px;background:var(--surface2);border:1px solid var(--border2);color:var(--teal);cursor:pointer;white-space:nowrap}
+.qp:active{background:var(--teal-glow)}
+.chat-in-row{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 20px;border-top:1px solid var(--border);flex-shrink:0}
+#chat-input{flex:1;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;color:var(--t1);font-size:14px;padding:10px 14px;resize:none;font-family:inherit;line-height:1.5;max-height:100px;outline:none}
+#chat-input::placeholder{color:var(--t3)}
+#send-btn{width:40px;height:40px;border-radius:12px;flex-shrink:0;background:var(--teal2);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity 0.15s}
+.tdots{display:flex;gap:4px;align-items:center;padding:4px 0}
+.tdots span{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block;animation:td 1.2s infinite}
+.tdots span:nth-child(2){animation-delay:0.2s}
+.tdots span:nth-child(3){animation-delay:0.4s}
+@keyframes td{0%,80%,100%{transform:translateY(0);opacity:0.4}40%{transform:translateY(-5px);opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-head">
+    <div>
+      <div class="topbar-eyebrow">Weekly Dashboard</div>
+      <div class="topbar-name">Mehdi Robati</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
+    <div class="pill"><span class="pulse"></span>17 wks · Port Mac</div>
+    <button id="refresh-btn" onclick="manualRefresh()" title="Refresh data from Google Sheet" style="
+      width:34px;height:34px;border-radius:50%;background:rgba(0,212,170,0.1);
+      border:1px solid rgba(0,212,170,0.25);cursor:pointer;display:flex;
+      align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s">
+      <svg id="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+        stroke="#00d4aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </svg>
+    </button>
+  </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('overview',this)">Overview</button>
+    <button class="tab" onclick="showTab('week',this)">This Week</button>
+    <button class="tab" onclick="showTab('run',this)">Run</button>
+    <button class="tab" onclick="showTab('swim',this)">Swim</button>
+    <button class="tab" onclick="showTab('fuel',this)">Fuel</button>
+    <button class="tab" onclick="showTab('knee',this)">Knee</button>
+    <button class="tab" onclick="showTab('perf',this)">Progress</button>
+    <button class="tab" onclick="showTab('season',this)">Season</button>
+    <button class="tab" onclick="showTab('plan',this)">Plan</button>
+    <button class="tab" onclick="showTab('races',this)">Races</button>
+  </div>
+</div>
+
+<!-- ══════════════ OVERVIEW ══════════════ -->
+<div id="tab-overview" class="page active">
+  <div class="poem">
+    <div class="poem-tag">Rumi · Week 1</div>
+    <div class="poem-body">"Run from what's comfortable.<br>Live where you fear to live.<br>Destroy your reputation.<br>Be notorious."</div>
+    <div class="poem-attr">— Rumi, paraphrased by Coleman Barks</div>
+  </div>
+  <div class="stat-row">
+    <div class="stat" id="stat-run"><div class="stat-val c-teal">—</div><div class="stat-lbl">Run km</div><div class="stat-sub">this week</div></div>
+    <div class="stat" id="stat-swim"><div class="stat-val c-teal">—</div><div class="stat-lbl">Swim m</div><div class="stat-sub">this week</div></div>
+    <div class="stat" id="stat-bike"><div class="stat-val c-amber">—</div><div class="stat-lbl">Bike km</div><div class="stat-sub">this week</div></div>
+    <div class="stat" id="stat-weeks"><div class="stat-val c-teal">17</div><div class="stat-lbl">Wks to race</div><div class="stat-sub">Port Mac 18 Oct</div></div>
+  </div>
+  <div class="phase-row">
+    <div><div class="phase-lbl">Current phase</div><div class="phase-name">Recovery · Rebuild</div></div>
+    <div style="text-align:right"><div class="phase-lbl">Load vs 2 wks ago</div><div class="phase-drop">↓ 61%</div></div>
+  </div>
+  <div class="card">
+    <div class="card-label">3-week load trend</div>
+    <div class="load-row"><div class="load-meta"><span class="load-name">May 29–Jun 4</span><span class="load-num">3,008</span></div><div class="load-track"><div class="load-fill" style="width:100%;background:var(--red)"></div></div></div>
+    <div class="load-row"><div class="load-meta"><span class="load-name">Jun 5–11 · Kiama race</span><span class="load-num">2,138</span></div><div class="load-track"><div class="load-fill" style="width:71%;background:var(--amber)"></div></div></div>
+    <div class="load-row" style="margin-bottom:0"><div class="load-meta"><span class="load-name">Jun 12–18 · this week</span><span class="load-num">~1,160</span></div><div class="load-track"><div class="load-fill" style="width:39%;background:var(--teal)"></div></div></div>
+  </div>
+  <div class="notice n-red"><span class="ni">🔴</span><div><b>HR still too high on runs</b>Jun 12: 11.2km at HR 162. Six days post-Kiama. Long run target is HR &lt;145 — not sometimes, always.</div></div>
+  <div id="alert-lastrun" class="notice n-teal"><span class="ni">⏳</span><div><b>Loading latest run data…</b></div></div>
+  <div class="notice n-amber"><span class="ni">⚠️</span><div><b>No HR on bikes this week</b>4 of 5 bike sessions had no HR. Strap the Garmin before every ride from now on.</div></div>
+  <div class="notice n-green"><span class="ni">✅</span><div><b>Load dropping correctly</b>3,008 → 2,138 → 1,160. Right direction post-race. Let the body absorb.</div></div>
+  <div class="notice n-green"><span class="ni">🏊</span><div><b>Swim on track</b>2 × 2,100m at 2:27–2:32/100m, HR 139–143. Race is 1.9km — almost there.</div></div>
+  <div style="height:4px"></div>
+  <div class="card-label" style="padding:0 2px 8px">70.3 Readiness</div>
+  <div class="score-grid">
+    <div class="score-card"><div class="score-sport">🏊 Swim</div><div class="score-track"><div class="score-fill" style="width:70%;background:var(--teal)"></div></div><div class="score-num c-teal">7<span>/10</span></div><div class="score-note">Sessions solid. Need 1–2 OWS before Oct.</div></div>
+    <div class="score-card"><div class="score-sport">🚴 Bike</div><div class="score-track"><div class="score-fill" style="width:70%;background:var(--amber)"></div></div><div class="score-num c-amber">7<span>/10</span></div><div class="score-note">Volume there. Need HR data to verify quality.</div></div>
+    <div class="score-card"><div class="score-sport">🏃 Run</div><div class="score-track"><div class="score-fill" style="width:60%;background:var(--amber)"></div></div><div class="score-num c-amber">6<span>/10</span></div><div class="score-note">Fitness exists. HR discipline is the risk.</div></div>
+    <div class="score-card" style="border-color:rgba(0,212,170,0.2)"><div class="score-sport">⚡ Overall</div><div class="score-track"><div class="score-fill" style="width:65%;background:var(--teal)"></div></div><div class="score-num c-teal">6.5<span>/10</span></div><div class="score-note">On track to finish. Fix HR → finish strong.</div></div>
+  </div>
+  <div class="one-thing">
+    <div class="ot-label">One thing to fix this week</div>
+    <div class="ot-text">Your next run must be HR &lt;145 the entire time. Not mostly. Not until the first hill. Slow to 7:00/km if needed. This week is where the pattern changes — or it doesn't, and October tells the story.</div>
+  </div>
+</div>
+
+<!-- ══════════════ THIS WEEK ══════════════ -->
+<div id="tab-week" class="page">
+  <div class="notice n-teal" style="margin-bottom:16px"><span class="ni">📍</span><div><b>Recovery / Rebuild — 19–25 Jun</b>8 days post-Kiama. Quality over volume. Resist adding sessions.</div></div>
+  <div class="day"><div class="day-head"><div><div class="day-name">Monday 19 Jun</div><div class="day-date">Active recovery</div></div><span class="dbadge db-bike">Commute</span></div><div class="day-body"><div class="day-session">Commute only · both ways</div><div class="day-detail">HR &lt;120 · no additional sessions<br>Wear Garmin — even on commute.</div></div></div>
+  <div class="day"><div class="day-head"><div><div class="day-name">Tuesday 20 Jun</div><div class="day-date">Swim AM · Easy run lunch</div></div><span class="dbadge db-multi">Swim + Run</span></div><div class="day-body"><div class="day-session">AM · Pool swim 2,300m</div><div class="day-detail" style="margin-bottom:12px">See Swim tab for full set · 2:30–2:35/100m · HR cap 150</div><div class="day-session">Lunch · Easy run 8km</div><div class="day-detail">HR &lt;145 entire run · walk if it creeps above · expect ~7:00/km · ice knee after</div><div class="day-flag">Any knee swelling → skip run, swim only. Ask Coach AI ↘</div></div></div>
+  <div class="day"><div class="day-head"><div><div class="day-name">Wednesday 21 Jun</div><div class="day-date">Kickr quality</div></div><span class="dbadge db-bike">Kickr</span></div><div class="day-body"><div class="day-session">Kickr / Zwift · 60–75 min</div><div class="day-detail">Zone 2 · HR 130–145 · RPE 5–6<br><b style="color:var(--amber)">Garmin chest strap on. No HR = session doesn't count.</b><br>No run today.</div></div></div>
+  <div class="day"><div class="day-head"><div><div class="day-name">Thursday 22 Jun</div><div class="day-date">Swim AM · Easy run lunch</div></div><span class="dbadge db-multi">Swim + Run</span></div><div class="day-body"><div class="day-session">AM · Pool swim 2,000m</div><div class="day-detail" style="margin-bottom:12px">Negative split · first 1,000m easy, second 1,000m at 2:20–2:25/100m</div><div class="day-session">Lunch · Easy run 8–9km</div><div class="day-detail">HR &lt;145 · same protocol as Tuesday · ice knee after</div></div></div>
+  <div class="day" style="border-color:rgba(0,212,170,0.15)"><div class="day-head" style="background:rgba(0,212,170,0.03)"><div><div class="day-name">Friday 23 Jun</div><div class="day-date">Non-negotiable</div></div><span class="dbadge db-rest">Full Rest</span></div><div class="day-rest">No commute. Stretch · foam roll · 8h sleep. This is training.</div></div>
+  <div class="day"><div class="day-head"><div><div class="day-name">Saturday 24 Jun</div><div class="day-date">Long ride</div></div><span class="dbadge db-bike">Long Ride</span></div><div class="day-body"><div class="day-session">Outdoor ride · 2.5–3 hr</div><div class="day-detail">HR 130–145 · base aerobic, not a hammer session<br>Fuel from 45 min: 60–80g carbs/hr · PH1000 in bottle<br><b style="color:var(--amber)">Garmin on. HR data mandatory.</b></div></div></div>
+  <div class="day"><div class="day-head"><div><div class="day-name">Sunday 25 Jun</div><div class="day-date">Long run</div></div><span class="dbadge db-run">Long Run</span></div><div class="day-body"><div class="day-session">Long run · 14–16km · HR &lt;145</div><div class="day-detail">Expect 6:30–7:00/km — that's correct.<br>Walk 60 sec every 5km. Flat route only.<br>If Sat skipped → easy Zwift 45 min Z1, shift long run to next Sat.</div></div></div>
+  <div class="card" style="margin-top:4px">
+    <div class="card-label">This week · live from sheet <span id="sync-status" style="float:right;font-size:10px;font-weight:600;color:var(--t3);letter-spacing:0">loading…</span></div>
+    <table class="stbl"><thead><tr><th>Day</th><th>Type</th><th>Dist</th><th>HR / Pace</th><th>Extra</th></tr></thead>
+    <tbody id="live-week-tbody"><tr><td colspan="5" style="color:var(--t3);font-style:italic;padding:14px 0">Fetching from Google Sheet…</td></tr></tbody></table>
+  </div>
+  <div class="card" style="margin-top:4px">
+    <div class="card-label">Last week completed · Jun 12–18</div>
+    <table class="stbl"><thead><tr><th>Day</th><th>Session</th><th>Dist</th><th>HR</th></tr></thead><tbody>
+      <tr><td>Fri 12</td><td>Swim</td><td>2,100m</td><td><span class="tag tag-green">143 ✓</span></td></tr>
+      <tr><td>Fri 12</td><td>Run</td><td>11.2km</td><td><span class="tag tag-red">162 ⚠</span></td></tr>
+      <tr><td>Sat 13</td><td>Zwift · All Out Burn</td><td>37.2km</td><td><span class="tag tag-green">138 · 121W</span></td></tr>
+      <tr><td>Sun 14</td><td>Ride</td><td>13.7km</td><td><span class="tag tag-muted">no HR</span></td></tr>
+      <tr><td>Sun 14</td><td>Swim</td><td>2,100m</td><td><span class="tag tag-green">139 ✓</span></td></tr>
+      <tr><td>Mon 15</td><td>Commute</td><td>20.6km</td><td><span class="tag tag-muted">no HR</span></td></tr>
+      <tr><td>Tue 16</td><td>Commute</td><td>20.9km</td><td><span class="tag tag-muted">no HR</span></td></tr>
+      <tr><td>Tue 16</td><td>Run</td><td>10.4km</td><td><span class="tag tag-red">155 ⚠</span></td></tr>
+      <tr><td>Wed 17</td><td>Ride</td><td>20.2km</td><td><span class="tag tag-muted">no HR</span></td></tr>
+      <tr><td>Thu 18</td><td>Commute</td><td>4.7km</td><td><span class="tag tag-muted">no HR</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ══════════════ RUN TAB ══════════════ -->
+<div id="tab-run" class="page">
+  <div class="subtabs">
+    <button class="stab active" onclick="showSub('run','easy',this)">Easy runs</button>
+    <button class="stab" onclick="showSub('run','long',this)">Long run</button>
+    <button class="stab" onclick="showSub('run','race',this)">Race pacing</button>
+    <button class="stab" onclick="showSub('run','log',this)">HR audit</button>
+  </div>
+
+  <!-- Easy runs -->
+  <div id="run-easy" class="subpage active">
+    <div class="notice n-teal" style="margin-bottom:14px"><span class="ni">💡</span><div><b>The rule</b>Tuesday and Thursday lunch runs must be HR &lt;145 the entire duration. If HR exceeds 145 → walk until it drops. No exceptions.</div></div>
+    <div class="card">
+      <div class="card-label">Tuesday easy run · 8km · this week</div>
+      <div class="run-row"><div class="run-phase">Warm-up</div><div class="run-desc">1km walk/jog<small>HR &lt;130 · loosen the legs, especially the right knee · do not start running until you feel fluid</small></div><div class="run-km">1km</div></div>
+      <div class="run-row"><div class="run-phase">Main</div><div class="run-desc">6km easy continuous<small>HR &lt;145 · pace will be ~6:45–7:15/km · that is correct · do not race it · flat route (no Observatory Hill)</small></div><div class="run-km">6km</div></div>
+      <div class="run-row"><div class="run-phase">Cool-down</div><div class="run-desc">1km walk<small>HR below 120 before stopping · calf stretches × 60s each side</small></div><div class="run-km">1km</div></div>
+      <div class="run-total run-row" style="border:none;padding-top:8px"><div class="run-phase" style="color:var(--green)">Total</div><div class="run-desc" style="font-weight:700;color:var(--green)">8km · ~58–65 min</div><div class="run-km">8km</div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Thursday easy run · 8–9km · same structure</div>
+      <div class="run-row"><div class="run-phase">Focus</div><div class="run-desc">Cadence drill during main portion<small>Count steps for 30 sec every 2km. Target 85–90 steps/min (single foot). If below 80, shorten stride, don't slow down.</small></div><div class="run-km">—</div></div>
+      <div class="run-row"><div class="run-phase">Check</div><div class="run-desc">Knee check at 4km<small>If any lateral sharpness → turn around immediately. Walk back. Ice as soon as home.</small></div><div class="run-km">—</div></div>
+      <div class="run-total run-row" style="border:none;padding-top:8px"><div class="run-phase" style="color:var(--green)">Total</div><div class="run-desc" style="font-weight:700;color:var(--green)">8–9km · ~58–68 min</div><div class="run-km">9km</div></div>
+    </div>
+    <div class="notice n-amber"><span class="ni">🧊</span><div><b>Post-run protocol</b>Ice knee (lateral compartment) 10–15 min within 20 min of finishing every run. Collagen + Vit C 30–60 min before each run.</div></div>
+  </div>
+
+  <!-- Long run -->
+  <div id="run-long" class="subpage">
+    <div class="notice n-red" style="margin-bottom:14px"><span class="ni">🔴</span><div><b>The problem in your data</b>Every long run in 2026 except one (Apr 24, HR 148) has been above threshold. The 17.9km on May 8 was HR 160. The 13.8km on May 29 was HR 161. This is the single biggest risk to your race.</div></div>
+    <div class="card">
+      <div class="card-label">Sunday long run · 14–16km · this week</div>
+      <div class="run-row"><div class="run-phase">Warm-up</div><div class="run-desc">1.5km walk + light jog<small>Do not begin the run proper until HR settles below 130</small></div><div class="run-km">1.5km</div></div>
+      <div class="run-row"><div class="run-phase">Block 1</div><div class="run-desc">5km easy run at HR &lt;145<small>Every 5km → walk 60 sec to reset HR. Pace ~6:30–7:00/km expected.</small></div><div class="run-km">5km</div></div>
+      <div class="run-row"><div class="run-phase">Walk</div><div class="run-desc">60 sec walk break<small>Mandatory. Not optional. Not "if I feel tired."</small></div><div class="run-km">—</div></div>
+      <div class="run-row"><div class="run-phase">Block 2</div><div class="run-desc">5km easy run at HR &lt;145<small>Same pace — should feel easy, not moderate. If it doesn't, you started too fast.</small></div><div class="run-km">5km</div></div>
+      <div class="run-row"><div class="run-phase">Walk</div><div class="run-desc">60 sec walk break</div><div class="run-km">—</div></div>
+      <div class="run-row"><div class="run-phase">Block 3</div><div class="run-desc">3–5km easy run at HR &lt;145<small>If HR creeping, shorten to 3km. This is not a race. You are building a base.</small></div><div class="run-km">5km</div></div>
+      <div class="run-row"><div class="run-phase">Cool-down</div><div class="run-desc">1km walk<small>HR &lt;120. Full stretch on both quads, calves, hip flexors.</small></div><div class="run-km">1km</div></div>
+      <div class="run-total run-row" style="border:none;padding-top:8px"><div class="run-phase" style="color:var(--green)">Total</div><div class="run-desc" style="font-weight:700;color:var(--green)">14–16km · ~100–115 min · flat route only</div><div class="run-km">16km</div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Long run progression — next 8 weeks</div>
+      <table class="stbl"><thead><tr><th>Week</th><th>Target dist</th><th>HR cap</th><th>Notes</th></tr></thead><tbody>
+        <tr><td>Jun 22</td><td>14–16km</td><td class="tag tag-green" style="display:table-cell">&lt;145</td><td>First true Z2 long run</td></tr>
+        <tr><td>Jun 29</td><td>16–18km</td><td><span class="tag tag-green">&lt;145</span></td><td>Add 2km if Sunday felt easy</td></tr>
+        <tr><td>Jul 6</td><td>18km</td><td><span class="tag tag-green">&lt;145</span></td><td>Maintain pace, not distance</td></tr>
+        <tr><td>Jul 13</td><td>13km ↓</td><td><span class="tag tag-green">&lt;145</span></td><td>Recovery week — cut 35%</td></tr>
+        <tr><td>Jul 19</td><td>S2S 11km</td><td><span class="tag tag-amber">race</span></td><td>Race effort — sub-63 min</td></tr>
+        <tr><td>Jul 26</td><td>18–20km</td><td><span class="tag tag-green">&lt;145</span></td><td>Resume build post-race</td></tr>
+        <tr><td>Aug 2</td><td>20km</td><td><span class="tag tag-green">&lt;145</span></td><td>Longest Z2 long run</td></tr>
+        <tr><td>Aug 9</td><td>City2Surf 14km</td><td><span class="tag tag-amber">race</span></td><td>5:45–5:55/km target</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- Race pacing -->
+  <div id="run-race" class="subpage">
+    <div class="card">
+      <div class="card-label">Race pacing targets</div>
+      <table class="stbl"><thead><tr><th>Race</th><th>Dist</th><th>Target pace</th><th>Target time</th></tr></thead><tbody>
+        <tr><td>Sutherland 2 Surf</td><td>11km</td><td>5:44/km</td><td>sub-63 min</td></tr>
+        <tr><td>City2Surf</td><td>14km</td><td>5:45–5:55/km</td><td>~82–83 min</td></tr>
+        <tr><td>Beach2Beach</td><td>21km</td><td>5:18/km</td><td>sub-1:52</td></tr>
+        <tr><td>Three Bridges</td><td>21km</td><td>5:08/km</td><td>sub-1:48</td></tr>
+        <tr><td>70.3 Port Mac run</td><td>21.1km</td><td>6:00–6:15/km</td><td>~2:05–2:10</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-label">Sutherland 2 Surf · 19 Jul · strategy</div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.7">
+        <b style="color:var(--t1)">First 3km:</b> Hold back. Course starts hilly — HR will spike. Accept 6:00–6:10/km and let it come down.<br><br>
+        <b style="color:var(--t1)">Mid 4–8km:</b> Find your 5:44/km rhythm. HR should be 158–165. This is your working zone for race day.<br><br>
+        <b style="color:var(--t1)">Final 3km:</b> If HR is under 168, open it up. If it's already 170+, hold and don't blow up.<br><br>
+        <b style="color:var(--t1)">Goal:</b> Sub-63 min. Based on Kiama (21.2km, 6:08/km), this is very achievable at 11km race effort.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">70.3 Port Mac run · off the bike</div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.7">
+        <b style="color:var(--t1)">First 5km:</b> Deliberately slow. Legs will feel heavy off the bike. Accept 6:20–6:30/km. Do not chase people.<br><br>
+        <b style="color:var(--t1)">Walk strategy:</b> Walk every aid station (every ~2km). Take 20–30 sec. Drink/eat. This saves time overall.<br><br>
+        <b style="color:var(--t1)">Mid 6–16km:</b> Settle into 6:00–6:15/km. HR target 148–155.<br><br>
+        <b style="color:var(--t1)">Final 5km:</b> What you have left. Don't gamble it on km 1.
+      </div>
+    </div>
+  </div>
+
+  <!-- HR audit -->
+  <div id="run-log" class="subpage">
+    <div class="notice n-red" style="margin-bottom:14px"><span class="ni">📊</span><div><b>2026 run HR audit</b>39 of 46 runs (85%) were above HR 148. Long run target is HR &lt;145. Only 1 long run hit this target.</div></div>
+    <div class="card">
+      <div class="card-label">Long runs (≥12km) · HR audit</div>
+      <table class="stbl"><thead><tr><th>Date</th><th>Distance</th><th>Pace</th><th>HR</th><th>Status</th></tr></thead><tbody>
+        <tr><td>Jan 2</td><td>13.9km</td><td>6:46/km</td><td>156</td><td><span class="tag tag-red">⚠ High</span></td></tr>
+        <tr><td>Apr 10</td><td>13.1km</td><td>5:58/km</td><td>166</td><td><span class="tag tag-red">⚠ High</span></td></tr>
+        <tr><td>Apr 17</td><td>20.2km</td><td>6:24/km</td><td>156</td><td><span class="tag tag-red">⚠ High</span></td></tr>
+        <tr><td>Apr 24</td><td>12.1km</td><td>7:50/km</td><td>148</td><td><span class="tag tag-amber">Border</span></td></tr>
+        <tr><td>May 8</td><td>17.9km</td><td>5:56/km</td><td>160</td><td><span class="tag tag-red">⚠ High</span></td></tr>
+        <tr><td>May 29</td><td>13.8km</td><td>5:41/km</td><td>161</td><td><span class="tag tag-red">⚠ High</span></td></tr>
+        <tr><td>May 31</td><td>14.6km</td><td>5:25/km</td><td>154</td><td><span class="tag tag-red">⚠ High</span></td></tr>
+        <tr><td>Jun 7</td><td>21.2km</td><td>6:08/km</td><td>157</td><td><span class="tag tag-red">⚠ Race</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-label">HR zone distribution · all 2026 runs</div>
+      <div class="load-row"><div class="load-meta"><span class="load-name">Z2 (HR &lt;148) — Target zone</span><span class="load-num" style="color:var(--green)">7 runs · 15%</span></div><div class="load-track"><div class="load-fill" style="width:15%;background:var(--green)"></div></div></div>
+      <div class="load-row"><div class="load-meta"><span class="load-name">Z3 (HR 148–163) — Too high</span><span class="load-num" style="color:var(--amber)">32 runs · 70%</span></div><div class="load-track"><div class="load-fill" style="width:70%;background:var(--amber)"></div></div></div>
+      <div class="load-row" style="margin-bottom:0"><div class="load-meta"><span class="load-name">Z4+ (HR &gt;163) — Way too high</span><span class="load-num" style="color:var(--red)">7 runs · 15%</span></div><div class="load-track"><div class="load-fill" style="width:15%;background:var(--red)"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SWIM TAB ══════════════ -->
+<div id="tab-swim" class="page">
+  <div class="subtabs">
+    <button class="stab active" onclick="showSub('swim','tuesday',this)">Tuesday set</button>
+    <button class="stab" onclick="showSub('swim','thursday',this)">Thursday set</button>
+    <button class="stab" onclick="showSub('swim','progress',this)">Progression</button>
+    <button class="stab" onclick="showSub('swim','ows',this)">Open water</button>
+  </div>
+
+  <!-- Tuesday -->
+  <div id="swim-tuesday" class="subpage active">
+    <div class="card">
+      <div class="card-label">Tuesday · Prince Alfred Park · 50m pool · 2,300m</div>
+      <div style="font-size:12px;color:var(--t3);margin-bottom:14px">Base pace 2:27–2:32/100m · phase: base endurance build</div>
+      <div class="swim-set"><div class="sphase">Warm-up</div><div class="sdesc">400m easy freestyle<small>Very relaxed · HR &lt;130 · focus on stroke length, not speed · no flip turns needed</small></div><div class="sm">400m</div></div>
+      <div class="swim-set"><div class="sphase">Drills</div><div class="sdesc">4 × (50m drill + 50m swim) · 30s rest<small>Alternate: catch-up drill / fingertip drag · apply each feeling immediately in the following 50m swim</small></div><div class="sm">400m</div></div>
+      <div class="swim-set"><div class="sphase">Main set</div><div class="sdesc">5 × 200m · 30s rest between<small>Target 2:25–2:30/100m · negative split each rep (2nd 100m faster than 1st) · 30s rest = 30s, not until you feel ready</small></div><div class="sm">1,000m</div></div>
+      <div class="swim-set"><div class="sphase">Race sim</div><div class="sdesc">1 × 300m continuous · race effort<small>Simulate Hastings River start · count strokes/length: aim 18–22 per 50m · no stopping</small></div><div class="sm">300m</div></div>
+      <div class="swim-set"><div class="sphase">Cool-down</div><div class="sdesc">200m backstroke + easy freestyle<small>HR below 120 before exiting</small></div><div class="sm">200m</div></div>
+      <div class="swim-set swim-total" style="border:none"><div class="sphase" style="color:var(--teal)">Total</div><div class="sdesc" style="font-weight:700;color:var(--teal)">2,300m · ~58–62 min</div><div class="sm" style="color:var(--teal)">2,300m</div></div>
+    </div>
+    <div class="notice n-teal"><span class="ni">📊</span><div><b>Pace note</b>intervals.icu shows 2:00/100m — that's the pool length setting. Actual pace is 2:27–2:32/100m. Use that for all planning.</div></div>
+  </div>
+
+  <!-- Thursday -->
+  <div id="swim-thursday" class="subpage">
+    <div class="card">
+      <div class="card-label">Thursday · 1,800m · progressive overload variation</div>
+      <div style="font-size:12px;color:var(--t3);margin-bottom:14px">Shorter session · longer continuous piece at the end</div>
+      <div class="swim-set"><div class="sphase">Warm-up</div><div class="sdesc">400m easy<small>Same as Tuesday · loosen shoulders</small></div><div class="sm">400m</div></div>
+      <div class="swim-set"><div class="sphase">Main set</div><div class="sdesc">4 × 200m · 30s rest<small>Same pace target as Tuesday · focus on efficiency, not speed</small></div><div class="sm">800m</div></div>
+      <div class="swim-set"><div class="sphase">Stretch</div><div class="sdesc">1 × 400m continuous<small>Your longest continuous piece. First half easy, second half build to race pace. This simulates the back half of the race swim when fatigue sets in.</small></div><div class="sm">400m</div></div>
+      <div class="swim-set"><div class="sphase">Cool-down</div><div class="sdesc">200m easy mixed strokes</div><div class="sm">200m</div></div>
+      <div class="swim-set swim-total" style="border:none"><div class="sphase" style="color:var(--teal)">Total</div><div class="sdesc" style="font-weight:700;color:var(--teal)">1,800m · ~46–50 min</div><div class="sm" style="color:var(--teal)">1,800m</div></div>
+    </div>
+  </div>
+
+  <!-- Progression -->
+  <div id="swim-progress" class="subpage">
+    <div class="card">
+      <div class="card-label">Swim volume build — to race day</div>
+      <table class="stbl"><thead><tr><th>Phase</th><th>Weeks</th><th>Session vol</th><th>Weekly total</th></tr></thead><tbody>
+        <tr><td>Base endurance</td><td>Now–Jul 6</td><td>2,100–2,300m</td><td>4,200–4,600m</td></tr>
+        <tr><td>Build</td><td>Jul 7–Aug 10</td><td>2,300–2,600m</td><td>4,600–5,200m</td></tr>
+        <tr><td>Peak</td><td>Aug 11–Sep 14</td><td>2,600–3,000m</td><td>5,200–6,000m</td></tr>
+        <tr><td>Taper</td><td>Sep 15–Oct 5</td><td>2,000m</td><td>4,000m</td></tr>
+        <tr><td>Race week</td><td>Oct 6–18</td><td>1,000m easy</td><td>1,000m</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-label">Pace progression targets</div>
+      <table class="stbl"><thead><tr><th>Period</th><th>Pace target</th><th>Race sim pace</th></tr></thead><tbody>
+        <tr><td>Now (Jun)</td><td>2:27–2:32/100m</td><td>2:30/100m</td></tr>
+        <tr><td>Jul–Aug</td><td>2:22–2:27/100m</td><td>2:25/100m</td></tr>
+        <tr><td>Sep–Oct</td><td>2:18–2:22/100m</td><td>2:20/100m</td></tr>
+        <tr><td>Race day</td><td>2:20–2:25/100m</td><td>~44–46 min</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- OWS -->
+  <div id="swim-ows" class="subpage">
+    <div class="notice n-amber" style="margin-bottom:14px"><span class="ni">🌊</span><div><b>Open water practice is overdue</b>You've never swum the Hastings River. Pool pace doesn't prepare you for salt, sighting, current, or a mass start. Plan minimum 2 OWS before race day.</div></div>
+    <div class="card">
+      <div class="card-label">OWS plan — Sydney options</div>
+      <div class="nut-row"><span class="nut-name">Coogee Beach</span><span class="nut-val">Best for sighting practice · calm cove</span></div>
+      <div class="nut-row"><span class="nut-name">Balmoral Beach</span><span class="nut-val">Sheltered · good for first OWS · easy exit</span></div>
+      <div class="nut-row"><span class="nut-name">Bondi to Coogee</span><span class="nut-val">More exposed · good race simulation</span></div>
+    </div>
+    <div class="card">
+      <div class="card-label">OWS timing</div>
+      <div class="nut-row"><span class="nut-name">First OWS</span><span class="nut-val">Early August · 1,500–1,900m</span></div>
+      <div class="nut-row"><span class="nut-name">Second OWS</span><span class="nut-val">Early September · 1,900m continuous</span></div>
+      <div class="nut-row" style="border-bottom:none"><span class="nut-name">Third OWS (optional)</span><span class="nut-val">Late September · race simulation with wetsuit</span></div>
+    </div>
+    <div class="card">
+      <div class="card-label">OWS skills to practice</div>
+      <div class="proto-item"><div class="proto-n">1</div><div class="proto-text">Sighting — lift head every 6–8 strokes, look for a fixed landmark, return to stroke pattern</div></div>
+      <div class="proto-item"><div class="proto-n">2</div><div class="proto-text">Mass start simulation — swim close to someone and practice drafting behind their feet</div></div>
+      <div class="proto-item"><div class="proto-n">3</div><div class="proto-text">Wetsuit practice — buoyancy changes your stroke, especially the catch. Practice 2–3× before race.</div></div>
+      <div class="proto-item"><div class="proto-n">4</div><div class="proto-text">T1 exit — practice swimming to the beach, removing your wetsuit quickly while moving</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ FUEL ══════════════ -->
+<div id="tab-fuel" class="page">
+  <div class="card"><div class="card-label">Daily targets · recovery week</div>
+    <div class="nut-row"><span class="nut-name">Carbohydrates</span><span class="nut-val">5–6g/kg · ~375–450g</span></div>
+    <div class="nut-row"><span class="nut-name">Protein</span><span class="nut-val">1.8g/kg · ~135g</span></div>
+    <div class="nut-row"><span class="nut-name">Hydration</span><span class="nut-val">3L+ · winter air is dry</span></div>
+    <div class="nut-row"><span class="nut-name">Collagen + Vit C</span><span class="nut-val">15g + 200mg · 30–60 min pre-run</span></div>
+    <div class="nut-row"><span class="nut-name">Omega-3</span><span class="nut-val">2–3g EPA+DHA · daily</span></div>
+    <div class="nut-row" style="border-bottom:none"><span class="nut-name">Magnesium</span><span class="nut-val">300–400mg glycinate · before bed</span></div>
+  </div>
+  <div class="card"><div class="card-label">Saturday long ride · 2.5–3 hr</div>
+    <div class="nut-row"><span class="nut-name">90 min before</span><span class="nut-val">Porridge + banana</span></div>
+    <div class="nut-row"><span class="nut-name">45 min before</span><span class="nut-val">Coffee (if habitual)</span></div>
+    <div class="nut-row"><span class="nut-name">From 45 min in</span><span class="nut-val">60–80g carbs/hr · gel every 40–45 min</span></div>
+    <div class="nut-row"><span class="nut-name">Hydration</span><span class="nut-val">PH1000 in bottle · 500–750ml/hr</span></div>
+    <div class="nut-row" style="border-bottom:none"><span class="nut-name">Within 30 min after</span><span class="nut-val">40g protein + 80g carbs</span></div>
+  </div>
+  <div class="notice n-teal"><span class="ni">🎯</span><div><b>Action this week</b>Buy PH1000 sachets and test one Saturday. Mix 500ml water + 1 sachet at 45 min. Note GI comfort. This is your race nutrition — cannot be new on race day.</div></div>
+  <div class="card"><div class="card-label">Sunday long run fuelling</div>
+    <div class="nut-row"><span class="nut-name">60 min before</span><span class="nut-val">Toast + banana + collagen</span></div>
+    <div class="nut-row"><span class="nut-name">From km 10+</span><span class="nut-val">60g carbs/hr · gel every 40–45 min</span></div>
+    <div class="nut-row" style="border-bottom:none"><span class="nut-name">Hydration</span><span class="nut-val">400–600ml/hr · PH1000 if available</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ KNEE ══════════════ -->
+<div id="tab-knee" class="page">
+  <div class="knee-banner"><div class="knee-icon">🦵</div><div><div class="knee-lbl">Risk level this week</div><div class="knee-status">MEDIUM</div><div class="knee-sub">Lateral meniscus tear · LCL sprain · popliteus tendinosis</div></div></div>
+  <div class="card"><div class="card-label">Why medium</div><div style="font-size:13px;color:var(--t2);line-height:1.65">Jun 12 run was 11.2km at HR 162 — threshold effort 6 days post-race. Volume (21.6km) is manageable; intensity is the risk. High-HR running increases lateral loading — exactly what a horizontal meniscus tear can't tolerate.</div></div>
+  <div class="card"><div class="card-label">This week's protocol</div>
+    <div class="proto-item"><div class="proto-n">1</div><div class="proto-text">Ice 10–15 min after every run — frozen peas on the lateral compartment of the right knee</div></div>
+    <div class="proto-item"><div class="proto-n">2</div><div class="proto-text">Collagen + Vit C 30–60 min before every run (Tue + Thu)</div></div>
+    <div class="proto-item"><div class="proto-n">3</div><div class="proto-text">No back-to-back run days — swim or rest the day after any run</div></div>
+    <div class="proto-item"><div class="proto-n">4</div><div class="proto-text">Any lateral pain during a run → stop immediately, walk home</div></div>
+    <div class="proto-item"><div class="proto-n">5</div><div class="proto-text">Check for swelling at end of each day by comparing both knees</div></div>
+  </div>
+  <div class="notice n-teal"><span class="ni">💬</span><div><b>Got a knee question?</b>Tap Coach AI (bottom right) and describe exactly what you're feeling — location, type, when it started — for a specific recommendation.</div></div>
+  <div class="card" style="border-color:rgba(224,82,82,0.2)"><div class="card-label" style="color:var(--red)">Immediate stop signs</div>
+    <div class="proto-item"><div class="proto-n danger">!</div><div class="proto-text">Sharp lateral pain on the outside of the right knee during any run</div></div>
+    <div class="proto-item"><div class="proto-n danger">!</div><div class="proto-text">Visible swelling or warmth in the joint after training</div></div>
+    <div class="proto-item"><div class="proto-n danger">!</div><div class="proto-text">Clicking or locking in the lateral compartment</div></div>
+    <div style="font-size:13px;color:var(--t2);margin-top:10px">If any of these: stop that day. Ask Coach AI. Do not self-manage through sharp pain.</div>
+  </div>
+</div>
+
+
+<!-- ══════════════ PROGRESS ══════════════ -->
+<style>
+.perf-shdr{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.perf-shdr:first-of-type{margin-top:0}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.chart-card canvas{display:block;width:100%!important}
+.chart-title{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.chart-sub{font-size:11px;color:var(--t3);margin-bottom:14px}
+.hr-flag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px}
+.hr-ok{background:rgba(61,214,140,0.12);color:#7ffcc4}
+.hr-hi{background:rgba(224,82,82,0.12);color:#ff9999}
+.sync-box{background:var(--surface);border:1px solid var(--border);border-left:2px solid var(--teal);border-radius:var(--r);padding:14px 16px;margin-bottom:16px}
+.sync-title{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.sync-text{font-size:12px;color:var(--t2);line-height:1.6}
+.sync-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--teal);margin-top:8px}
+.lr-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.lr-row:last-child{border-bottom:none}
+.lr-date{font-size:11px;color:var(--t3);width:46px;flex-shrink:0}
+.lr-dist{font-size:12px;font-weight:600;color:var(--t2);width:38px;flex-shrink:0}
+.lr-bar-wrap{flex:1;height:20px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden;position:relative}
+.lr-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:rgba(0,0,0,0.7);white-space:nowrap;min-width:32px;transition:width 0.8s ease}
+.lr-target{position:absolute;top:0;bottom:0;width:2px;background:rgba(61,214,140,0.5)}
+.lr-hr{font-size:11px;font-weight:700;width:38px;flex-shrink:0;text-align:right}
+</style>
+
+<div id="tab-perf" class="page">
+
+  <div class="sync-box">
+    <div class="sync-title">🔗 Google Drive connected</div>
+    <div class="sync-text">I can read your Strava sheet live. Data below: full CSV history + 6 latest activities from sheet today.</div>
+    <div class="sync-status"><span class="pulse"></span>Last read: 19 Jun 2026 · 2,177 activities total</div>
+  </div>
+
+  <!-- SEASON TOTALS -->
+  <div class="stat-row" id="perf-totals">
+    <div class="stat"><div class="stat-val c-green">—</div><div class="stat-lbl">Run km</div><div class="stat-sub">loading…</div></div>
+    <div class="stat"><div class="stat-val c-teal">—</div><div class="stat-lbl">Swim km</div><div class="stat-sub">loading…</div></div>
+    <div class="stat"><div class="stat-val c-amber">—</div><div class="stat-lbl">Bike km</div><div class="stat-sub">loading…</div></div>
+  </div>
+
+  <!-- CHART 1: Run volume + HR dual axis -->
+  <div class="perf-shdr">Run · volume & heart rate · Jan–Jun 2026</div>
+  <div class="chart-card">
+    <div class="chart-title">Monthly run km (bars) vs avg HR (line)</div>
+    <div class="chart-sub">HR has flatlined at 155–162 all year despite volume doubling — the aerobic base is not developing</div>
+    <canvas id="c-run" height="200"></canvas>
+  </div>
+
+  <!-- CHART 2: Run pace trend -->
+  <div class="chart-card">
+    <div class="chart-title">Monthly avg pace min/km — improving, but at too high a cost</div>
+    <div class="chart-sub">Pace has improved from 6:32 → 5:47/km. But every second saved came with HR well above Z2 target.</div>
+    <canvas id="c-pace" height="160"></canvas>
+  </div>
+
+  <!-- LONG RUN HR AUDIT visual -->
+  <div class="perf-shdr">Long runs ≥12km · HR vs target (145)</div>
+  <div class="chart-card">
+    <div class="chart-title">Every bar = one long run · green line = HR 145 target · 0 of 7 on target</div>
+    <div class="chart-sub">Target line is at HR 145. Every bar above it is a violation. The April 24 run (HR 148) is the closest you've come.</div>
+    <canvas id="c-lr" height="200"></canvas>
+  </div>
+
+  <!-- LONG RUN detail bars -->
+  <div class="chart-card">
+    <div class="chart-title">Long run HR detail — how far above 145 each run was</div>
+    <div style="margin-top:4px">
+      <div class="lr-row"><div class="lr-date">2 Jan</div><div class="lr-dist">13.9km</div><div class="lr-bar-wrap"><div class="lr-bar" style="width:74%;background:linear-gradient(90deg,#e05252,#c03030)">156 bpm</div><div class="lr-target" style="left:72.5%"></div></div><div class="lr-hr" style="color:#ff9999">+11</div></div>
+      <div class="lr-row"><div class="lr-date">10 Apr</div><div class="lr-dist">13.1km</div><div class="lr-bar-wrap"><div class="lr-bar" style="width:83%;background:linear-gradient(90deg,#e05252,#c03030)">166 bpm</div><div class="lr-target" style="left:72.5%"></div></div><div class="lr-hr" style="color:#ff9999">+21</div></div>
+      <div class="lr-row"><div class="lr-date">17 Apr</div><div class="lr-dist">20.2km</div><div class="lr-bar-wrap"><div class="lr-bar" style="width:74%;background:linear-gradient(90deg,#e05252,#c03030)">156 bpm</div><div class="lr-target" style="left:72.5%"></div></div><div class="lr-hr" style="color:#ff9999">+11</div></div>
+      <div class="lr-row"><div class="lr-date">24 Apr</div><div class="lr-dist">12.1km</div><div class="lr-bar-wrap"><div class="lr-bar" style="width:74%;background:linear-gradient(90deg,#f0a500,#c08000)">148 bpm</div><div class="lr-target" style="left:72.5%"></div></div><div class="lr-hr" style="color:#fcd87a">+3</div></div>
+      <div class="lr-row"><div class="lr-date">8 May</div><div class="lr-dist">17.9km</div><div class="lr-bar-wrap"><div class="lr-bar" style="width:80%;background:linear-gradient(90deg,#e05252,#c03030)">160 bpm</div><div class="lr-target" style="left:72.5%"></div></div><div class="lr-hr" style="color:#ff9999">+15</div></div>
+      <div class="lr-row"><div class="lr-date">29 May</div><div class="lr-dist">13.8km</div><div class="lr-bar-wrap"><div class="lr-bar" style="width:80.5%;background:linear-gradient(90deg,#e05252,#c03030)">161 bpm</div><div class="lr-target" style="left:72.5%"></div></div><div class="lr-hr" style="color:#ff9999">+16</div></div>
+      <div class="lr-row"><div class="lr-date">31 May</div><div class="lr-dist">14.6km</div><div class="lr-bar-wrap"><div class="lr-bar" style="width:77%;background:linear-gradient(90deg,#e05252,#c03030)">154 bpm</div><div class="lr-target" style="left:72.5%"></div></div><div class="lr-hr" style="color:#ff9999">+9</div></div>
+      <div class="lr-row"><div class="lr-date">7 Jun</div><div class="lr-dist">21.2km</div><div class="lr-bar-wrap"><div class="lr-bar" style="width:78.5%;background:linear-gradient(90deg,#00b899,#009977)">157 bpm — Kiama</div><div class="lr-target" style="left:72.5%"></div></div><div class="lr-hr" style="color:#7ffce6">race</div></div>
+    </div>
+    <div style="font-size:11px;color:var(--t3);margin-top:10px;display:flex;align-items:center;gap:6px"><div style="width:12px;height:2px;background:rgba(61,214,140,0.5)"></div>Green line = HR 145 target · +N = bpm over target</div>
+  </div>
+
+  <!-- CHART 3: Swim volume -->
+  <div class="perf-shdr">Swim · volume & pace · Feb–Jun 2026</div>
+  <div class="chart-card">
+    <div class="chart-title">Monthly swim volume (bars, metres) vs avg pace (line, min/100m)</div>
+    <div class="chart-sub">May was your best swim month by far — 16,100m, 10 sessions. June has fallen back. Build back to 2×/week.</div>
+    <canvas id="c-swim" height="200"></canvas>
+  </div>
+
+  <!-- CHART 4: Swim pace session trend -->
+  <div class="chart-card">
+    <div class="chart-title">Swim pace per session — last 12 (min/100m, lower = faster)</div>
+    <div class="chart-sub">Consistent 2:22–2:32 range. One outlier (1:07, May 29) is a Garmin error — excluded.</div>
+    <canvas id="c-swimp" height="160"></canvas>
+  </div>
+
+  <!-- CHART 5: Bike volume -->
+  <div class="perf-shdr">Bike · monthly volume · Jan–Jun 2026</div>
+  <div class="chart-card">
+    <div class="chart-title">Monthly bike km — commute dominated, but no HR data on outdoor rides</div>
+    <div class="chart-sub">Strong volume base. Without HR/power data, quality is unknown. Fix: Garmin on every ride.</div>
+    <canvas id="c-bike" height="160"></canvas>
+  </div>
+
+  <!-- CHART 6: Readiness radar -->
+  <div class="perf-shdr">70.3 readiness · discipline breakdown</div>
+  <div class="chart-card">
+    <div class="chart-title">Current readiness score by discipline</div>
+    <div class="chart-sub">Scores from 0–10. Run score held back by HR discipline, not fitness.</div>
+    <canvas id="c-radar" height="220"></canvas>
+  </div>
+
+  <div class="notice n-red"><span class="ni">🔴</span><div><b>The one number that hasn't moved all year</b> Avg run HR: 155–162 every single month. Everything else is improving. Fix this and the run score goes from 6 to 8.</div></div>
+
+</div>
+
+<!-- ══════════════ SEASON SNAPSHOT ══════════════ -->
+<div id="tab-season" class="page">
+  <div class="season-intro">17 weeks to Port Macquarie. Each week has a clear focus — tap any week to see the session expectation, key targets, and what to watch for.</div>
+
+  <script>
+  const WEEKS = [
+    {n:"W1",dates:"19–25 Jun",theme:"Recovery · Rebuild",type:"rec",now:true,
+     pills:["Run 20–22km","Swim 4,100m","Bike 3hr Z2"],
+     focus:"Post-Kiama recovery. First true Z2 long run Sunday. HR<145 entire run or walk.",
+     sessions:"Mon: Commute only · Tue: Swim 2,300m + Easy 8km (HR<145) · Wed: Kickr 60min · Thu: Swim 2,000m + Easy 8–9km · Fri: REST · Sat: Long ride 2.5–3hr · Sun: Long run 14–16km HR<145"},
+    {n:"W2",dates:"26 Jun–2 Jul",theme:"Base Build 1",type:"build",
+     pills:["Run 24–26km","Swim 4,400m","Bike 4hr"],
+     focus:"Add 2km to Sunday long run. Keep all runs at HR<145. Wednesday Kickr with 2×15min tempo blocks.",
+     sessions:"Mon: Commute · Tue: Swim 2,300m + Easy 8km · Wed: Kickr 75min · Thu: Swim 2,100m + Easy 9km · Fri: REST · Sat: Outdoor ride 3hr · Sun: Long run 16–18km HR<145"},
+    {n:"W3",dates:"3–9 Jul",theme:"Base Build 2",type:"build",
+     pills:["Run 26km","Swim 4,600m","Bike 4hr"],
+     focus:"18km long run at HR<145. Introduce 30s strides × 6 at end of one easy run to maintain leg speed without blowing HR.",
+     sessions:"Mon: Commute · Tue: Swim 2,300m + Easy 8km + 6×30s strides · Wed: Kickr 75min · Thu: Swim 2,300m + Easy 9km · Fri: REST · Sat: Outdoor ride 3hr · Sun: Long run 18km HR<145"},
+    {n:"W4",dates:"10–16 Jul",theme:"Recovery Week",type:"rec",
+     pills:["Run 18km ↓","Swim 3,000m ↓","Bike 2.5hr ↓"],
+     focus:"Every 4th week = recovery. Cut all durations 35%. Short swims, short rides, no long run. Let the body absorb.",
+     sessions:"Mon: Rest · Tue: Swim 1,600m + Easy 6km · Wed: Kickr 45min · Thu: Swim 1,400m + Easy 6km · Fri: REST · Sat: Easy ride 1.5hr · Sun: Easy Zwift 45min"},
+    {n:"W5",dates:"17–23 Jul",theme:"Sutherland 2 Surf",type:"race",
+     pills:["S2S Sat 19 Jul","Run 11km race","Sub-63 min"],
+     focus:"Race week. Short sharp. S2S on Saturday — sub-63 min target at 5:44/km. Easy days either side. No long run Sunday.",
+     sessions:"Mon: Rest · Tue: Easy swim 1,500m + Easy 6km · Wed: Easy commute only · Thu: Easy swim 1,200m · Fri: REST · Sat: RACE S2S 11km · Sun: Easy Zwift 45min Z1"},
+    {n:"W6",dates:"24–30 Jul",theme:"Resume Build",type:"build",
+     pills:["Run 22–24km","Swim 4,600m","Brick session"],
+     focus:"Back to build after S2S. First brick session: 60min ride + 20min run off the bike. Teaches legs to transition.",
+     sessions:"Mon: Commute · Tue: Swim 2,300m + Easy 8km · Wed: Kickr 75min · Thu: Swim 2,300m + Easy 9km · Fri: REST · Sat: Brick — 2hr ride + 20min run · Sun: Long run 16km HR<145"},
+    {n:"W7",dates:"31 Jul–6 Aug",theme:"Build Peak 1",type:"build",
+     pills:["Run 28km","Swim 5,000m","Bike 4.5hr"],
+     focus:"Longest run block before City2Surf. 20km long run Sunday. Swim sessions hit 2,500m. Second brick Saturday.",
+     sessions:"Mon: Commute · Tue: Swim 2,500m + Easy 9km · Wed: Kickr 80min · Thu: Swim 2,500m + Easy 10km · Fri: REST · Sat: Brick — 2.5hr ride + 25min run · Sun: Long run 20km HR<145"},
+    {n:"W8",dates:"7–13 Aug",theme:"City2Surf",type:"race",
+     pills:["City2Surf Sun 9 Aug","14km · 5:45–5:55/km","Short week"],
+     focus:"Race Sunday. Legs fresh. Short sharp runs mid-week. Target 5:45–5:55/km — hilly course, start conservative on Heartbreak Hill.",
+     sessions:"Mon: Rest · Tue: Easy swim 1,500m + Easy 6km · Wed: Easy commute · Thu: Easy swim 1,200m + Easy 5km · Fri: REST · Sat: Easy ride 1hr · Sun: RACE City2Surf 14km"},
+    {n:"W9",dates:"14–20 Aug",theme:"Recovery",type:"rec",
+     pills:["Run 18km ↓","Swim 3,000m ↓","Bike 2hr ↓"],
+     focus:"Recovery week between City2Surf and Beach2Beach. Easy everything. Sleep and eat well.",
+     sessions:"Mon: Rest · Tue: Easy swim 1,600m + Easy 6km · Wed: Easy Kickr 45min · Thu: Easy swim 1,400m + Easy 6km · Fri: REST · Sat: Easy ride 1.5hr · Sun: Easy jog 6km"},
+    {n:"W10",dates:"21–27 Aug",theme:"Beach2Beach",type:"race",
+     pills:["Beach2Beach Sun 23","21km · sub-1:52","Hilly · conservative start"],
+     focus:"Second HM race. Sub-1:52 target = 5:18/km. Hilly — go out at 5:25 first 5km, build. This is a hard effort, not Z2.",
+     sessions:"Mon: Rest · Tue: Easy swim 1,500m + Easy 6km · Wed: Rest · Thu: Easy swim 1,000m · Fri: REST · Sat: Easy ride 45min · Sun: RACE Beach2Beach HM"},
+    {n:"W11",dates:"28 Aug–3 Sep",theme:"Build Peak 2",type:"build",
+     pills:["Run 28–30km","Swim 5,200m","Longest brick"],
+     focus:"Biggest brick session of the season: 2.5hr ride + 40min run. Swim sessions reach 2,600m. Last big volume week.",
+     sessions:"Mon: Rest · Tue: Swim 2,600m + Easy 9km · Wed: Kickr 90min · Thu: Swim 2,600m + Easy 9km · Fri: REST · Sat: Brick — 2.5hr ride + 40min run · Sun: Long run 18km HR<145"},
+    {n:"W12",dates:"4–10 Sep",theme:"Taper Start",type:"taper",
+     pills:["Run 24km ↓","Swim 4,500m ↓","Keep sharpness"],
+     focus:"Begin taper. Reduce volume 20%. Keep session intensity — short sharp efforts maintain fitness. Don't go easy on everything.",
+     sessions:"Mon: Commute · Tue: Swim 2,200m + Easy 8km + strides · Wed: Kickr 60min · Thu: Swim 2,300m + Easy 8km · Fri: REST · Sat: Outdoor ride 2hr · Sun: Run 10km with 4×1km at race run pace"},
+    {n:"W13",dates:"11–17 Sep",theme:"Taper 2",type:"taper",
+     pills:["Run 20km ↓","Swim 4,000m","Race sharpness"],
+     focus:"Volume continues dropping. Key session: 10×400m run at 5:08/km (Three Bridges pace) on Thursday. Keep the engine tuned.",
+     sessions:"Mon: Rest · Tue: Swim 2,000m + Easy 7km · Wed: Kickr 50min · Thu: Swim 2,000m + 10×400m @ race pace · Fri: REST · Sat: Easy ride 1.5hr · Sun: Easy run 8km"},
+    {n:"W14",dates:"18–24 Sep",theme:"Three Bridges",type:"race",
+     pills:["Three Bridges Sun 27","21km · sub-1:48","Flat · race hard"],
+     focus:"Your strongest run race of the season. Sub-1:48 = 5:08/km. Flat course — go out at 5:10, build from 12km, empty the tank last 5km.",
+     sessions:"Mon: Rest · Tue: Easy swim 1,500m + Easy 6km · Wed: Easy commute · Thu: Swim 1,000m easy · Fri: REST · Sat: Easy ride 45min · Sun: RACE Three Bridges HM"},
+    {n:"W15",dates:"25 Sep–1 Oct",theme:"Final Build",type:"build",
+     pills:["Last long ride","Last long run","Short brick"],
+     focus:"Final meaningful training week. One last 2.5hr ride. Last long run 15km at race run pace (6:00–6:15/km). Confirm all race nutrition works.",
+     sessions:"Mon: Rest · Tue: Swim 2,000m + Easy 8km · Wed: Kickr 60min · Thu: Swim 2,000m + Easy 6km · Fri: REST · Sat: Last long ride 2.5hr · Sun: Last long run 15km at 6:00–6:15/km"},
+    {n:"W16",dates:"2–8 Oct",theme:"Race Taper",type:"taper",
+     pills:["Run 12km total","Swim 2,000m","Keep sharpness"],
+     focus:"Deep taper. Short sessions only. Trust the fitness. Anxiety is normal — it means you care.",
+     sessions:"Mon: Rest · Tue: Swim 1,000m easy + Easy 5km · Wed: Easy Kickr 30min · Thu: Swim 1,000m easy + Easy 4km · Fri: REST · Sat: Easy ride 45min · Sun: Easy jog 20min"},
+    {n:"W17",dates:"9–18 Oct",theme:"Race Week",type:"arace",
+     pills:["Mon–Wed: Easy","Thu: Short swim","Fri–Sat: REST"],
+     focus:"Race week. Nothing new. Short easy sessions Mon–Wed. Thu: 600m easy pool swim. Fri–Sat full rest. Sunday: PORT MACQUARIE 70.3.",
+     sessions:"Mon: Easy walk/jog 20min · Tue: Easy swim 800m · Wed: Easy ride 20min · Thu: Swim 600m easy · Fri: REST · Sat: REST · Sun: RACE DAY — 70.3 Port Macquarie 🏁"},
+  ];
+  </script>
+
+  <div id="season-grid"></div>
+</div>
+
+<!-- ══════════════ PLAN ══════════════ -->
+<style>
+/* Plan tab table styles */
+.ptbl{width:100%;border-collapse:collapse;font-size:13px}
+.ptbl th{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);text-align:left;padding:0 10px 8px 0;border-bottom:1px solid var(--border);white-space:nowrap}
+.ptbl td{padding:10px 10px 10px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--t2);vertical-align:top;line-height:1.5}
+.ptbl tr:last-child td{border-bottom:none}
+.ptbl td:first-child{color:var(--t1);font-weight:600;white-space:nowrap}
+.ptbl .month-divider td{padding:14px 0 5px;border-bottom:none}
+.ptbl .month-divider span{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);display:block;padding-bottom:5px;border-bottom:1px solid rgba(0,212,170,0.2)}
+.row-now-p td{background:rgba(0,212,170,0.04)}
+.row-now-p td:first-child{color:var(--teal)}
+.row-race-p td{background:rgba(240,165,0,0.03)}
+.row-arace-p td{background:rgba(0,212,170,0.06)}
+.pv{color:var(--t1);font-weight:600}
+.pv-t{color:var(--teal);font-weight:600}
+.pv-g{color:var(--green);font-weight:600}
+.pv-a{color:var(--amber);font-weight:600}
+.pv-r{color:var(--red);font-weight:600}
+.pph{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;white-space:nowrap}
+.pph-rec{background:rgba(155,127,255,0.12);color:#c4a3ff}
+.pph-build{background:rgba(61,214,140,0.1);color:#7ffcc4}
+.pph-race{background:rgba(240,165,0,0.12);color:#fcd87a}
+.pph-taper{background:rgba(0,212,170,0.1);color:#00d4aa}
+.pph-arace{background:rgba(0,212,170,0.18);color:#00d4aa;border:1px solid rgba(0,212,170,0.3)}
+.pkey{font-size:12px;color:var(--t3);line-height:1.5}
+.pkey b{color:var(--t2);font-weight:600}
+.plan-shdr{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin:24px 0 10px}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-x::-webkit-scrollbar{height:3px}
+.scroll-x::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:2px}
+.plan-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t3)}
+.pl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+</style>
+
+<div id="tab-plan" class="page">
+
+  <div class="plan-legend">
+    <div class="pl-item"><div class="pl-dot" style="background:#c4a3ff"></div>Recovery</div>
+    <div class="pl-item"><div class="pl-dot" style="background:#7ffcc4"></div>Build</div>
+    <div class="pl-item"><div class="pl-dot" style="background:#fcd87a"></div>Race week</div>
+    <div class="pl-item"><div class="pl-dot" style="background:#00d4aa"></div>Taper / A-Race</div>
+    <div class="pl-item"><div class="pl-dot" style="background:#00d4aa;border:1px solid #00d4aa"></div>▶ This week</div>
+  </div>
+
+  <!-- THIS WEEK DAY TABLE -->
+  <div class="plan-shdr">This week · 19–25 Jun · day by day</div>
+  <div class="scroll-x">
+  <table class="ptbl" style="min-width:460px">
+    <thead><tr><th style="width:70px">Day</th><th style="width:90px">Swim</th><th style="width:110px">Bike</th><th style="width:110px">Run</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Mon 19</td><td style="color:var(--t3)">—</td><td><span class="pv">Commute</span><br><span style="font-size:11px;color:var(--t3)">HR &lt;120</span></td><td style="color:var(--t3)">—</td><td class="pkey">Active recovery. Garmin on.</td></tr>
+      <tr><td>Tue 20</td><td><span class="pv-t">2,300m</span><br><span style="font-size:11px;color:var(--t3)">2:30/100m</span></td><td><span class="pv">Commute</span></td><td><span class="pv-g">8km</span><br><span style="font-size:11px;color:var(--t3)">HR &lt;145</span></td><td class="pkey">AM swim · lunch run. Walk if HR &gt;145. Ice knee after.</td></tr>
+      <tr><td>Wed 21</td><td style="color:var(--t3)">—</td><td><span class="pv-a">Kickr 60–75min</span><br><span style="font-size:11px;color:var(--t3)">HR 130–145</span></td><td style="color:var(--t3)">—</td><td class="pkey"><b>Garmin chest strap on.</b> No HR = doesn't count.</td></tr>
+      <tr><td>Thu 22</td><td><span class="pv-t">2,000m</span><br><span style="font-size:11px;color:var(--t3)">neg split</span></td><td><span class="pv">Commute</span></td><td><span class="pv-g">8–9km</span><br><span style="font-size:11px;color:var(--t3)">HR &lt;145</span></td><td class="pkey">AM swim · lunch run. Ice knee after.</td></tr>
+      <tr style="background:rgba(0,212,170,0.03)"><td style="color:var(--teal);font-weight:700">Fri 23</td><td style="color:var(--t3)">—</td><td style="color:var(--t3)">—</td><td style="color:var(--t3)">—</td><td class="pkey" style="color:var(--teal)">FULL REST · non-negotiable</td></tr>
+      <tr><td>Sat 24</td><td style="color:var(--t3)">—</td><td><span class="pv-a">2.5–3hr outdoor</span><br><span style="font-size:11px;color:var(--t3)">HR 130–145</span></td><td style="color:var(--t3)">—</td><td class="pkey">Fuel from 45min · test PH1000 today.</td></tr>
+      <tr><td>Sun 25</td><td style="color:var(--t3)">—</td><td style="color:var(--t3)">—</td><td><span class="pv-g">14–16km</span><br><span style="font-size:11px;color:var(--t3)">HR &lt;145</span></td><td class="pkey">Walk 60s every 5km. Flat route. Expect 6:30–7:00/km.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- 17-WEEK TABLE -->
+  <div class="plan-shdr" style="margin-top:28px">17-week plan · all weeks</div>
+  <div class="scroll-x">
+  <table class="ptbl" style="min-width:520px">
+    <thead><tr><th style="width:36px">Wk</th><th style="width:88px">Dates</th><th style="width:72px">Phase</th><th>Swim</th><th>Bike</th><th>Run</th><th>Key focus</th></tr></thead>
+    <tbody>
+      <tr class="month-divider"><td colspan="7"><span>June</span></td></tr>
+      <tr class="row-now-p"><td>▶ W1</td><td style="color:var(--t3);font-size:12px">19–25 Jun</td><td><span class="pph pph-rec">Recovery</span></td><td><span class="pv-t">4,300m</span></td><td><span class="pv">3–4hr</span></td><td><span class="pv-g">22–25km</span></td><td class="pkey">Post-Kiama. First Z2 long run Sun. HR &lt;145 all runs.</td></tr>
+      <tr><td>W2</td><td style="color:var(--t3);font-size:12px">26 Jun–2 Jul</td><td><span class="pph pph-build">Build</span></td><td><span class="pv-t">4,400m</span></td><td><span class="pv">4hr</span></td><td><span class="pv-g">24–26km</span></td><td class="pkey">Long run 16–18km. Kickr 2×15min tempo Wed.</td></tr>
+
+      <tr class="month-divider"><td colspan="7"><span>July</span></td></tr>
+      <tr><td>W3</td><td style="color:var(--t3);font-size:12px">3–9 Jul</td><td><span class="pph pph-build">Build</span></td><td><span class="pv-t">4,600m</span></td><td><span class="pv">4hr</span></td><td><span class="pv-g">26km</span></td><td class="pkey">Long run 18km. Add 6×30s strides to Tue run.</td></tr>
+      <tr><td>W4</td><td style="color:var(--t3);font-size:12px">10–16 Jul</td><td><span class="pph pph-rec">Recovery</span></td><td><span class="pv-t">3,000m ↓</span></td><td><span class="pv">2.5hr ↓</span></td><td><span class="pv-g">18km ↓</span></td><td class="pkey">Cut all durations 35%. Sleep + eat well.</td></tr>
+      <tr class="row-race-p"><td>W5</td><td style="color:var(--t3);font-size:12px">17–23 Jul</td><td><span class="pph pph-race">Race</span></td><td><span class="pv-t">1,500m</span></td><td><span class="pv">Easy</span></td><td><span class="pv-a">S2S 11km</span></td><td class="pkey"><b>Sat 19 Jul · Sutherland 2 Surf · sub-63min</b></td></tr>
+      <tr><td>W6</td><td style="color:var(--t3);font-size:12px">24–30 Jul</td><td><span class="pph pph-build">Build</span></td><td><span class="pv-t">4,600m</span></td><td><span class="pv">4hr + brick</span></td><td><span class="pv-g">22–24km</span></td><td class="pkey">First brick: 60min ride + 20min run.</td></tr>
+
+      <tr class="month-divider"><td colspan="7"><span>August</span></td></tr>
+      <tr><td>W7</td><td style="color:var(--t3);font-size:12px">31 Jul–6 Aug</td><td><span class="pph pph-build">Build</span></td><td><span class="pv-t">5,000m</span></td><td><span class="pv">4.5hr</span></td><td><span class="pv-g">28km</span></td><td class="pkey">Peak run week. Long run 20km. Swim hits 2,500m.</td></tr>
+      <tr class="row-race-p"><td>W8</td><td style="color:var(--t3);font-size:12px">7–13 Aug</td><td><span class="pph pph-race">Race</span></td><td><span class="pv-t">1,500m</span></td><td><span class="pv">Easy 1hr</span></td><td><span class="pv-a">City2Surf 14km</span></td><td class="pkey"><b>Sun 9 Aug · 5:45–5:55/km · conservative on Heartbreak Hill</b></td></tr>
+      <tr><td>W9</td><td style="color:var(--t3);font-size:12px">14–20 Aug</td><td><span class="pph pph-rec">Recovery</span></td><td><span class="pv-t">3,000m ↓</span></td><td><span class="pv">2hr ↓</span></td><td><span class="pv-g">18km ↓</span></td><td class="pkey">Recovery between City2Surf and Beach2Beach.</td></tr>
+      <tr class="row-race-p"><td>W10</td><td style="color:var(--t3);font-size:12px">21–27 Aug</td><td><span class="pph pph-race">Race</span></td><td><span class="pv-t">1,500m</span></td><td><span class="pv">Easy 45min</span></td><td><span class="pv-a">Beach2Beach 21km</span></td><td class="pkey"><b>Sun 23 Aug · sub-1:52 · 5:18/km · start at 5:25</b></td></tr>
+
+      <tr class="month-divider"><td colspan="7"><span>September</span></td></tr>
+      <tr><td>W11</td><td style="color:var(--t3);font-size:12px">28 Aug–3 Sep</td><td><span class="pph pph-build">Build</span></td><td><span class="pv-t">5,200m</span></td><td><span class="pv">5hr + brick</span></td><td><span class="pv-g">28–30km</span></td><td class="pkey">Biggest brick: 2.5hr ride + 40min run. Last big week.</td></tr>
+      <tr><td>W12</td><td style="color:var(--t3);font-size:12px">4–10 Sep</td><td><span class="pph pph-taper">Taper 1</span></td><td><span class="pv-t">4,500m ↓</span></td><td><span class="pv">3.5hr ↓</span></td><td><span class="pv-g">24km ↓</span></td><td class="pkey">Volume −20%. Keep intensity. Short race-pace efforts.</td></tr>
+      <tr><td>W13</td><td style="color:var(--t3);font-size:12px">11–17 Sep</td><td><span class="pph pph-taper">Taper 2</span></td><td><span class="pv-t">4,000m ↓</span></td><td><span class="pv">3hr ↓</span></td><td><span class="pv-g">20km ↓</span></td><td class="pkey">Thu: 10×400m at 5:08/km. Keep engine sharp.</td></tr>
+      <tr class="row-race-p"><td>W14</td><td style="color:var(--t3);font-size:12px">18–24 Sep</td><td><span class="pph pph-race">Race</span></td><td><span class="pv-t">1,500m</span></td><td><span class="pv">Easy 45min</span></td><td><span class="pv-a">Three Bridges 21km</span></td><td class="pkey"><b>Sun 27 Sep · sub-1:48 · 5:08/km · flat · race hard</b></td></tr>
+
+      <tr class="month-divider"><td colspan="7"><span>October</span></td></tr>
+      <tr><td>W15</td><td style="color:var(--t3);font-size:12px">28 Sep–4 Oct</td><td><span class="pph pph-taper">Taper 3</span></td><td><span class="pv-t">3,500m ↓</span></td><td><span class="pv">2.5hr</span></td><td><span class="pv-g">18km</span></td><td class="pkey">Last long ride + last long run at race pace.</td></tr>
+      <tr><td>W16</td><td style="color:var(--t3);font-size:12px">5–11 Oct</td><td><span class="pph pph-taper">Taper 4</span></td><td><span class="pv-t">2,000m ↓↓</span></td><td><span class="pv">Easy 45min</span></td><td><span class="pv-g">12km total</span></td><td class="pkey">Deep taper. Short sessions only. Trust the fitness.</td></tr>
+      <tr class="row-arace-p"><td style="color:var(--teal)">W17</td><td style="color:var(--t3);font-size:12px">12–18 Oct</td><td><span class="pph pph-arace">A-Race</span></td><td><span class="pv-t">800m Thu</span></td><td><span class="pv-t">20min Wed</span></td><td><span class="pv-t">20min Mon</span></td><td class="pkey" style="color:var(--teal)"><b style="color:var(--teal)">Sun 18 Oct · PORT MACQUARIE 70.3 🏁</b> Fri–Sat full rest.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- MONTHLY SUMMARY TABLE -->
+  <div class="plan-shdr" style="margin-top:28px">Monthly summary</div>
+  <div class="scroll-x">
+  <table class="ptbl" style="min-width:400px">
+    <thead><tr><th style="width:70px">Month</th><th>Swim</th><th>Bike</th><th>Run</th><th>Key events</th></tr></thead>
+    <tbody>
+      <tr><td>June</td><td><span class="pv-t">~12km</span></td><td><span class="pv">~14hr</span></td><td><span class="pv-g">~70km</span></td><td class="pkey">Kiama done. Recovery + first Z2 long runs.</td></tr>
+      <tr><td>July</td><td><span class="pv-t">~16km</span></td><td><span class="pv">~15hr</span></td><td><span class="pv-g">~90km</span></td><td class="pkey"><b>S2S 19 Jul.</b> First brick. Long run to 18km.</td></tr>
+      <tr><td>August</td><td><span class="pv-t">~19km</span></td><td><span class="pv">~18hr</span></td><td><span class="pv-g">~100km</span></td><td class="pkey"><b>City2Surf 9 Aug · Beach2Beach 23 Aug.</b> Peak build. Long run 20km.</td></tr>
+      <tr><td>September</td><td><span class="pv-t">~17km</span></td><td><span class="pv">~16hr</span></td><td><span class="pv-g">~85km</span></td><td class="pkey"><b>Three Bridges 27 Sep.</b> Biggest brick. Taper from W12.</td></tr>
+      <tr><td>October</td><td><span class="pv-t">~6km</span></td><td><span class="pv">~4hr</span></td><td><span class="pv-g">~30km</span></td><td class="pkey" style="color:var(--teal)"><b style="color:var(--teal)">RACE DAY Sun 18 Oct · 70.3 Port Macquarie 🏁</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- STANDING WEEKLY STRUCTURE -->
+  <div class="plan-shdr" style="margin-top:28px">Every week · standing structure</div>
+  <div class="scroll-x">
+  <table class="ptbl" style="min-width:400px">
+    <thead><tr><th style="width:60px">Day</th><th>Session</th><th>Intensity</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Mon</td><td><span class="pv">Commute only</span></td><td style="color:var(--t3)">HR &lt;120</td><td class="pkey">Active recovery. Garmin on every ride.</td></tr>
+      <tr><td>Tue</td><td><span class="pv-t">Swim AM</span> + <span class="pv-g">Easy run lunch</span></td><td style="color:var(--t3)">Swim HR &lt;150 · Run HR &lt;145</td><td class="pkey">Ice knee after run. Collagen 30–60min pre-run.</td></tr>
+      <tr><td>Wed</td><td><span class="pv-a">Kickr quality</span></td><td style="color:var(--t3)">HR 130–145</td><td class="pkey">No run. Garmin chest strap mandatory.</td></tr>
+      <tr><td>Thu</td><td><span class="pv-t">Swim AM</span> + <span class="pv-g">Easy run lunch</span></td><td style="color:var(--t3)">Same as Tue</td><td class="pkey">Ice knee after run.</td></tr>
+      <tr style="background:rgba(0,212,170,0.03)"><td style="color:var(--teal);font-weight:700">Fri</td><td style="color:var(--t3);font-style:italic">FULL REST</td><td style="color:var(--t3)">—</td><td class="pkey" style="color:var(--teal)">Non-negotiable. No commute. This is training.</td></tr>
+      <tr><td>Sat</td><td><span class="pv-a">Long ride</span> or <span class="pv-g">Long run</span> (alt.)</td><td style="color:var(--t3)">Ride HR 130–145 · Run HR &lt;145</td><td class="pkey">Fuel from 45min on bike. Walk breaks on long run.</td></tr>
+      <tr><td>Sun</td><td><span class="pv">Brick run</span> or <span style="color:var(--t3)">Easy Zwift Z1</span></td><td style="color:var(--t3)">Easy only</td><td class="pkey">If Sat = run → easy Zwift 45min only.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+</div>
+
+<!-- ══════════════ RACES ══════════════ -->
+<div id="tab-races" class="page">
+  <div class="stat-row">
+    <div class="stat"><div class="stat-val c-teal">17</div><div class="stat-lbl">Weeks out</div><div class="stat-sub">Port Mac</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--t1)">5</div><div class="stat-lbl">Build races</div><div class="stat-sub">remaining</div></div>
+    <div class="stat"><div class="stat-val c-green">6.5</div><div class="stat-lbl">Readiness</div><div class="stat-sub">out of 10</div></div>
+  </div>
+  <div class="card"><div class="card-label">Race calendar</div>
+    <div class="race-item"><div><div class="race-date">7 Jun 2026 · completed</div><div class="race-name">Kiama Red Cross 21km</div><div class="race-target">6:08/km · HR 157 · too hard</div></div><span class="rbadge rb-done">Done ⚠</span></div>
+    <div class="race-item"><div><div class="race-date">19 Jul · 4 weeks</div><div class="race-name">Sutherland 2 Surf 11km</div><div class="race-target">Target: sub-63 min · 5:44/km</div></div><span class="rbadge rb-ok">4 wks</span></div>
+    <div class="race-item"><div><div class="race-date">9 Aug · 7 weeks</div><div class="race-name">City2Surf 14km</div><div class="race-target">Target: 5:45–5:55/km</div></div><span class="rbadge rb-ok">7 wks</span></div>
+    <div class="race-item"><div><div class="race-date">23 Aug · 9 weeks</div><div class="race-name">Beach2Beach Half Marathon</div><div class="race-target">Target: sub-1:52 · 5:18/km · hilly</div></div><span class="rbadge rb-warn">9 wks</span></div>
+    <div class="race-item"><div><div class="race-date">27 Sep · 14 weeks</div><div class="race-name">Three Bridges Half Marathon</div><div class="race-target">Target: sub-1:48 · 5:08/km · flat · race hard</div></div><span class="rbadge rb-warn">14 wks</span></div>
+    <div class="race-item" style="border-bottom:none"><div><div class="race-date">18 Oct 2026 · A-RACE</div><div class="race-name">Ironman 70.3 Port Macquarie</div><div class="race-target">1.9km swim · 90km bike · 21.1km run · Zone 4 Violet</div></div><span class="rbadge rb-a">A-Race</span></div>
+  </div>
+  <div class="card"><div class="card-label">70.3 target paces</div>
+    <div class="nut-row"><span class="nut-name">🏊 Swim</span><span class="nut-val">~2:20–2:25/100m · don't sprint the start</span></div>
+    <div class="nut-row"><span class="nut-name">🚴 Bike 90km</span><span class="nut-val">70–75% effort · HR 140–148</span></div>
+    <div class="nut-row" style="border-bottom:none"><span class="nut-name">🏃 Run 21.1km</span><span class="nut-val">6:00–6:15/km · walk every aid station</span></div>
+  </div>
+  <div class="poem" style="margin-top:4px">
+    <div class="poem-tag">Sohrab Sepehri · سهراب سپهری</div>
+    <div class="poem-farsi">«آب را گل نکنیم،<br>در فرودست انگار،<br>کفتری می‌خورد آب.»</div>
+    <div class="poem-body" style="margin-top:10px">"Let us not muddy the water —<br>downstream, a dove is drinking."</div>
+    <div class="poem-attr">— The Sound of Water's Footsteps</div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button id="fab" onclick="openChat()" aria-label="Open coach chat">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+
+<!-- CHAT DRAWER -->
+<div id="chat-drawer">
+  <div class="chat-hdr">
+    <div class="chat-av">🏊</div>
+    <div><div class="chat-hname">Coach AI</div><div class="chat-hsub">Knows your data · profile · race plan</div></div>
+    <button class="chat-close" onclick="closeChat()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="chat-msgs">
+    <div class="msg ai"><div class="msg-av ai">🏊</div><div class="msg-bubble">Connecting to your sheet… ask me anything and I will have your latest activities ready.</div></div>
+  </div>
+  <div class="quick-wrap" id="qwrap">
+    <button class="qp" onclick="sq('Is it safe to run today given my knee?')">🦵 Knee safe?</button>
+    <button class="qp" onclick="sq('What pace should I run Sunday?')">⏱ Long run pace?</button>
+    <button class="qp" onclick="sq('What to eat before Saturday ride?')">🍌 Pre-ride fuel?</button>
+    <button class="qp" onclick="sq('How do I pace the Sutherland 2 Surf?')">🏃 S2S strategy?</button>
+  </div>
+  <div class="chat-in-row">
+    <textarea id="chat-input" placeholder="Ask your coach…" rows="1"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"
+      oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'"></textarea>
+    <button id="send-btn" onclick="sendMsg()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// ── TABS ──
+function showTab(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── GLOBAL UTILS (must be early — called from onclick attributes) ──
+async function ensureDataLoaded() {
+  if (!window.LAST_SYNC || !window.ACTS || !window.ACTS.length) {
+    if (window._fetchAndRender) await window._fetchAndRender(); else if (typeof fetchAndRender!=="undefined") await fetchAndRender();
+  }
+}
+async function manualRefresh() {
+  const icon = document.getElementById('refresh-icon');
+  const btn  = document.getElementById('refresh-btn');
+  if (icon) { icon.style.animation = 'spin 0.8s linear infinite'; }
+  if (btn)  { btn.style.background = 'rgba(0,212,170,0.2)'; }
+  try {
+    await window._fetchAndRender();
+    if (window.chartsBuilt) window._rebuildCharts();
+    window._updateChatStatus();
+  } catch(e) { console.warn('Refresh error:', e); }
+  if (icon) { icon.style.animation = ''; }
+  if (btn)  { btn.style.background = 'rgba(0,212,170,0.1)'; }
+}
+
+// ── SUB-TABS ──
+function showSub(page,sub,el){
+  const pg=document.getElementById('tab-'+page);
+  pg.querySelectorAll('.subpage').forEach(s=>s.classList.remove('active'));
+  pg.querySelectorAll('.stab').forEach(s=>s.classList.remove('active'));
+  document.getElementById(page+'-'+sub).classList.add('active');
+  el.classList.add('active');
+}
+
+// ── SEASON GRID ──
+(function buildSeason(){
+  const typeColor={rec:'var(--purple)',build:'var(--green)',race:'var(--amber)',taper:'var(--teal)',arace:'var(--teal)'};
+  const typeBadge={rec:'wb-rec',build:'wb-build',race:'wb-race',taper:'wb-taper',arace:'wb-arace'};
+  const typeLabel={rec:'Recovery',build:'Build',race:'Race Week',taper:'Taper',arace:'A-Race'};
+  const g=document.getElementById('season-grid');
+  WEEKS.forEach((w,i)=>{
+    const card=document.createElement('div');
+    let cls='wk-card';
+    if(w.now)cls+=' current';
+    if(w.type==='race')cls+=' race-week';
+    if(w.type==='arace')cls+=' a-race';
+    const pillsHtml=w.pills.map(p=>`<span class="wk-pill">${p}</span>`).join('');
+    card.className=cls;
+    card.innerHTML=`
+      <div class="wk-head" onclick="toggleWk(this.parentElement,${i})">
+        <span class="wk-num">${w.n}</span>
+        <span class="wk-dates" style="color:var(--t3)">${w.dates}</span>
+        <span class="wk-theme">${w.theme}${w.now?' <span style="font-size:10px;color:var(--teal)">← now</span>':''}</span>
+        <div class="wk-badges">
+          <span class="wk-badge ${typeBadge[w.type]}">${typeLabel[w.type]}</span>
+        </div>
+        <span class="wk-chevron">▾</span>
+      </div>
+      <div class="wk-body" id="wkb-${i}">
+        <div class="wk-pills">${pillsHtml}</div>
+        <div class="wk-focus">${w.focus}</div>
+        <div class="wk-sessions"><span>Sessions: </span>${w.sessions}</div>
+      </div>`;
+    g.appendChild(card);
+  });
+  // Auto-open current week
+  document.getElementById('wkb-0').classList.add('open');
+  document.querySelectorAll('.wk-card')[0].classList.add('open');
+})();
+
+function toggleWk(card,i){
+  const body=document.getElementById('wkb-'+i);
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  card.classList.toggle('open',!open);
+}
+
+</script>
+
+<!-- CHART.JS for Progress tab -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ═══════════════════════════════════════════════════════
+//  LIVE DATA ENGINE
+//  Single fetch on page load → drives Overview, This Week,
+//  Progress charts, and Coach AI chat from one source
+// ═══════════════════════════════════════════════════════
+
+const SHEET_ID   = '1rX1i5OmgqoGIKIWAsEsX_1LcYL8eGOA8Ez143YtXO5Q';
+const SHEET_NAME = 'Past';
+const SHEET_URL  = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
+
+// Global parsed activity store
+window.ACTS = [];       // all parsed activities from sheet
+window.LAST_SYNC = null;
+
+// ── CSV PARSER ──────────────────────────────────────────
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  if (lines.length < 2) return [];
+  // Strip Google's wrapping quotes from header cells
+  const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g,'').trim());
+  return lines.slice(1).map(line => {
+    const cols = []; let cur = '', inQ = false;
+    for (const ch of line) {
+      if (ch === '"') inQ = !inQ;
+      else if (ch === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    cols.push(cur.trim());
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = (cols[i] || '').replace(/^"|"$/g,''));
+    return obj;
+  }).filter(r => r['Type'] || r['Sport Type']);
+}
+
+// ── FIELD HELPERS ───────────────────────────────────────
+function flt(v) { return parseFloat((v||'').replace(',','')) || 0; }
+function actDate(r) {
+  const raw = r['Start Date Local'] || r['Date'] || '';
+  return raw ? new Date(raw.replace(' ','T')) : null;
+}
+function actType(r) { return (r['Sport Type'] || r['Type'] || '').toLowerCase(); }
+function isRun(r)   { return actType(r) === 'run'; }
+function isSwim(r)  { return actType(r) === 'swim'; }
+function isRide(r)  { return actType(r).includes('ride'); }
+function distKm(r)  {
+  const km = flt(r['Distance (km)']);
+  if (km > 0) return km;
+  return flt(r['Distance (m)']) / 1000;
+}
+function distM(r)   {
+  const m = flt(r['Distance (m)']);
+  if (m > 0) return m;
+  return flt(r['Distance (km)']) * 1000;
+}
+function hr(r)      { return flt(r['Average Heart Rate']); }
+function movMin(r)  { return flt(r['Moving Time (min)'] || r['Duration (min)']); }
+function paceDecimal(r) {
+  // min/km — compute from dist+time
+  const km = distKm(r); const t = movMin(r);
+  return (km > 0 && t > 0) ? t / km : 0;
+}
+function swimPace(r) {
+  // min/100m
+  const m = distM(r); const t = movMin(r);
+  return (m > 0 && t > 0) ? (t / m * 100) : 0;
+}
+function fmtPace(dec) {
+  if (!dec || dec > 20) return '—';
+  const m = Math.floor(dec); const s = Math.round((dec - m) * 60);
+  return `${m}:${s.toString().padStart(2,'0')}`;
+}
+function fmtDate(d) {
+  if (!d) return '';
+  return d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+}
+
+// ── WEEK/MONTH HELPERS ──────────────────────────────────
+function weekKey(d) {
+  // Mon-based week string YYYY-WW
+  const day = new Date(d); day.setHours(0,0,0,0);
+  day.setDate(day.getDate() - ((day.getDay() + 6) % 7)); // Monday
+  return day.toISOString().slice(0,10);
+}
+function monthKey(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; }
+function monthLabel(k) {
+  const [y,m] = k.split('-');
+  return new Date(+y, +m-1, 1).toLocaleString('en-AU', { month: 'short', year: '2-digit' });
+}
+
+// ── AGGREGATE ───────────────────────────────────────────
+function groupBy(acts, keyFn) {
+  return acts.reduce((acc, a) => {
+    const k = keyFn(a); if (!k) return acc;
+    (acc[k] = acc[k] || []).push(a); return acc;
+  }, {});
+}
+
+// ── STATUS BANNER ───────────────────────────────────────
+function setStatus(msg, ok) {
+  const el = document.getElementById('sync-status');
+  if (el) {
+    el.innerHTML = `<span class="pulse" style="background:${ok ? 'var(--teal)' : 'var(--amber)'}"></span>${msg}`;
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  MAIN FETCH & RENDER
+// ══════════════════════════════════════════════════════
+async function fetchAndRender() {
+  setStatus('Fetching latest activities…', true);
+  try {
+    const resp = await fetch(SHEET_URL, { cache: 'no-store' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const csv = await resp.text();
+    window.ACTS = parseCSV(csv);
+    window.LAST_SYNC = new Date();
+
+    const n = window.ACTS.length;
+    const latest = window.ACTS.slice(-1)[0];
+    const latestDate = latest ? fmtDate(actDate(latest)) : '?';
+    setStatus(`✓ ${n} activities · latest ${latestDate} · synced ${LAST_SYNC.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'})}`, true);
+
+    renderOverview();
+    renderThisWeek();
+    if (window.chartsBuilt) rebuildCharts();
+
+  } catch(e) {
+    setStatus(`Sheet offline — using cached data · ${e.message}`, false);
+  }
+}
+
+// ── OVERVIEW: live stats ─────────────────────────────────
+function renderOverview() {
+  const acts = window.ACTS;
+  if (!acts.length) return;
+
+  // Current week: Mon to today
+  const today = new Date(); today.setHours(23,59,59);
+  const monThisWeek = new Date(today);
+  monThisWeek.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  monThisWeek.setHours(0,0,0,0);
+
+  const thisWeek = acts.filter(a => {
+    const d = actDate(a); return d && d >= monThisWeek && d <= today;
+  });
+
+  const runKm  = thisWeek.filter(isRun).reduce((s,a)  => s + distKm(a), 0);
+  const swimM  = thisWeek.filter(isSwim).reduce((s,a) => s + distM(a),  0);
+  const bikeKm = thisWeek.filter(isRide).reduce((s,a) => s + distKm(a), 0);
+  const runSess  = thisWeek.filter(isRun).length;
+  const swimSess = thisWeek.filter(isSwim).length;
+  const bikeSess = thisWeek.filter(isRide).length;
+
+  // Weeks to race
+  const race = new Date('2026-10-18');
+  const weeksOut = Math.ceil((race - new Date()) / (7*24*3600*1000));
+
+  // Update stat cards
+  setStatCard('stat-run',  runKm.toFixed(1),  'Run km',    `${runSess} session${runSess!==1?'s':''}`);
+  setStatCard('stat-swim', Math.round(swimM),  'Swim m',    `${swimSess} session${swimSess!==1?'s':''}`);
+  setStatCard('stat-bike', Math.round(bikeKm), 'Bike km',   bikeSess ? `${bikeSess} sessions` : 'no HR ⚠');
+  setStatCard('stat-weeks', weeksOut,          'Wks to race','Port Mac 18 Oct');
+
+  // Last run HR alert
+  const lastRun = [...acts].reverse().find(isRun);
+  if (lastRun) {
+    const lhr = hr(lastRun);
+    const alertEl = document.getElementById('alert-lastrun');
+    if (alertEl && lhr) {
+      const over = lhr > 145;
+      alertEl.className = `notice ${over ? 'n-red' : 'n-green'}`;
+      alertEl.innerHTML = `<span class="ni">${over ? '🔴' : '✅'}</span><div><b>Last run HR: ${Math.round(lhr)}</b>${fmtDate(actDate(lastRun))} · ${distKm(lastRun).toFixed(1)}km · ${fmtPace(paceDecimal(lastRun))}/km · ${over ? `+${Math.round(lhr-145)} above target of 145` : 'On target ✓'}</div>`;
+    }
+  }
+}
+
+function setStatCard(id, val, lbl, sub) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.querySelector('.stat-val').textContent = val;
+  if (el.querySelector('.stat-lbl')) el.querySelector('.stat-lbl').textContent = lbl;
+  if (el.querySelector('.stat-sub')) el.querySelector('.stat-sub').textContent = sub;
+}
+
+// ── THIS WEEK: live session log ──────────────────────────
+function renderThisWeek() {
+  const acts = window.ACTS;
+  const tbody = document.getElementById('live-week-tbody');
+  if (!tbody || !acts.length) return;
+
+  const today = new Date(); today.setHours(23,59,59);
+  const mon = new Date(today);
+  mon.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  mon.setHours(0,0,0,0);
+
+  const week = acts
+    .filter(a => { const d = actDate(a); return d && d >= mon && d <= today; })
+    .sort((a,b) => actDate(a) - actDate(b));
+
+  if (!week.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--t3);font-style:italic;padding:14px 0">No activities logged this week yet</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = week.map(a => {
+    const d    = actDate(a);
+    const type = actType(a);
+    const day  = d ? d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}) : '';
+    const name = a['Activity Name'] || type;
+    let dist   = '—', hrStr = '—', extra = '—';
+
+    if (isSwim(a))       { dist = `${Math.round(distM(a))}m`; const p = swimPace(a); hrStr = p > 0 && p < 10 ? `${fmtPace(p)}/100m` : '—'; }
+    else if (isRide(a))  { dist = `${distKm(a).toFixed(1)}km`; hrStr = hr(a) > 0 ? Math.round(hr(a)) : '—'; const w = flt(a['Average Watts']); extra = w > 0 ? `${Math.round(w)}W` : (a['Commute']==='TRUE' ? 'commute' : '—'); }
+    else if (isRun(a))   { dist = `${distKm(a).toFixed(1)}km`; hrStr = hr(a) > 0 ? Math.round(hr(a)) : '—'; extra = fmtPace(paceDecimal(a)) + '/km'; }
+
+    const hrVal = parseFloat(hrStr);
+    const hrClass = hrVal > 0 ? (isRun(a) && hrVal > 145 ? 'tag tag-red' : 'tag tag-green') : 'tag tag-muted';
+    const hrDisplay = hrVal > 0 && isRun(a) && hrVal > 145 ? `${hrStr} ⚠` : hrStr;
+
+    return `<tr>
+      <td>${day}</td>
+      <td style="text-transform:capitalize">${type}${a['Commute']==='TRUE'?' 🚴':''}</td>
+      <td>${dist}</td>
+      <td><span class="${hrClass}">${hrDisplay}</span></td>
+      <td style="color:var(--t2)">${extra}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── PROGRESS CHARTS: live ────────────────────────────────
+window.chartsBuilt = false;
+let chartInstances = {};
+
+const origShowTab = showTab;
+window.showTab = function(id, el) {
+  origShowTab(id, el);
+  if (id === 'perf') {
+    if (!window.chartsBuilt) { buildCharts(); window.chartsBuilt = true; }
+    else if (window.ACTS.length) rebuildCharts();
+  }
+};
+
+function buildCharts() {
+  if (window.ACTS.length) buildFromLive();
+  else buildFromStatic();
+}
+
+function rebuildCharts() {
+  // Destroy existing and rebuild from live data
+  Object.values(chartInstances).forEach(c => { try { c.destroy(); } catch(e){} });
+  chartInstances = {};
+  buildFromLive();
+}
+
+// Chart style constants
+const CS = {
+  t2:'rgba(122,149,184,0.7)', t3:'rgba(61,84,112,0.8)',
+  grid:'rgba(255,255,255,0.08)',
+  teal:'#00d4aa', amber:'#f0a500', red:'#e05252', green:'#3dd68c'
+};
+
+function baseOpts(yTitle) {
+  return {
+    responsive:true, maintainAspectRatio:true,
+    interaction:{ mode:'index', intersect:false },
+    plugins:{
+      legend:{ display:true, labels:{ color:CS.t2, font:{size:11}, boxWidth:10, padding:12 } },
+      tooltip:{ backgroundColor:'#0e1c2e', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, titleColor:'#eef4ff', bodyColor:CS.t2, padding:10 }
+    },
+    scales:{
+      x:{ ticks:{ color:CS.t3, font:{size:10} }, grid:{ color:CS.grid } },
+      y:{ ticks:{ color:CS.t3, font:{size:10} }, grid:{ color:CS.grid },
+          title: yTitle ? { display:true, text:yTitle, color:CS.t3, font:{size:10} } : undefined }
+    }
+  };
+}
+
+function mkChart(id, cfg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  chartInstances[id] = new Chart(el, cfg);
+}
+
+function buildFromLive() {
+  const acts = window.ACTS;
+  const year2026 = acts.filter(a => { const d = actDate(a); return d && d.getFullYear() === 2026; });
+
+  // ── Monthly aggregates ──────────────────────────────
+  const runs2026  = year2026.filter(isRun);
+  const swims2026 = year2026.filter(isSwim);
+  const rides2026 = year2026.filter(isRide);
+
+  const runByMonth  = groupBy(runs2026,  a => monthKey(actDate(a)));
+  const swimByMonth = groupBy(swims2026, a => monthKey(actDate(a)));
+  const rideByMonth = groupBy(rides2026, a => monthKey(actDate(a)));
+
+  const allMonths = [...new Set([
+    ...Object.keys(runByMonth), ...Object.keys(swimByMonth), ...Object.keys(rideByMonth)
+  ])].sort();
+
+  const mLabels = allMonths.map(k => monthLabel(k));
+  const mRunKm  = allMonths.map(k => +(runs2026.filter(a => monthKey(actDate(a))===k).reduce((s,a) => s+distKm(a),0).toFixed(1)));
+  const mRunHR  = allMonths.map(k => {
+    const rs = runs2026.filter(a => monthKey(actDate(a))===k && hr(a) > 0);
+    return rs.length ? +(rs.reduce((s,a) => s+hr(a),0)/rs.length).toFixed(0) : null;
+  });
+  const mRunPace = allMonths.map(k => {
+    const rs = runs2026.filter(a => monthKey(actDate(a))===k && paceDecimal(a) > 0 && paceDecimal(a) < 15);
+    return rs.length ? +(rs.reduce((s,a) => s+paceDecimal(a),0)/rs.length).toFixed(2) : null;
+  });
+  const mSwimM   = allMonths.map(k => Math.round(swims2026.filter(a => monthKey(actDate(a))===k).reduce((s,a) => s+distM(a),0)));
+  const mSwimPace = allMonths.map(k => {
+    const ss = swims2026.filter(a => monthKey(actDate(a))===k && swimPace(a) > 1.5 && swimPace(a) < 5);
+    return ss.length ? +(ss.reduce((s,a) => s+swimPace(a),0)/ss.length).toFixed(2) : null;
+  });
+  const mBikeKm  = allMonths.map(k => Math.round(rides2026.filter(a => monthKey(actDate(a))===k).reduce((s,a) => s+distKm(a),0)));
+
+  // Bar colours by relative value
+  function barColours(vals, hi, lo) {
+    const max = Math.max(...vals.filter(v => v));
+    return vals.map(v => {
+      if (!v) return CS.t3;
+      const r = v/max;
+      if (r > 0.8) return hi;
+      if (r > 0.4) return CS.amber;
+      return lo || CS.t3;
+    });
+  }
+
+  // ── CHART 1: Run volume + HR ──
+  mkChart('c-run', {
+    data: {
+      labels: mLabels,
+      datasets: [
+        { type:'bar', label:'Run km', data:mRunKm, backgroundColor:barColours(mRunKm,'rgba(61,214,140,0.65)','rgba(61,84,112,0.5)'), borderRadius:4, yAxisID:'y' },
+        { type:'line', label:'Avg HR', data:mRunHR, borderColor:CS.red, backgroundColor:'rgba(224,82,82,0.08)', borderWidth:2.5, pointRadius:4, pointBackgroundColor:CS.red, fill:false, tension:0.3, yAxisID:'y2', spanGaps:true },
+        { type:'line', label:'HR target (145)', data:mLabels.map(()=>145), borderColor:'rgba(61,214,140,0.45)', borderDash:[5,4], borderWidth:1.5, pointRadius:0, fill:false, yAxisID:'y2' }
+      ]
+    },
+    options: { ...baseOpts(), scales: {
+      x:{ ticks:{color:CS.t3,font:{size:10}}, grid:{color:CS.grid} },
+      y:{ position:'left', ticks:{color:CS.t3,font:{size:10}}, grid:{color:CS.grid}, title:{display:true,text:'km',color:CS.t3,font:{size:10}} },
+      y2:{ position:'right', min:125, max:175, ticks:{color:CS.t3,font:{size:10}}, grid:{display:false}, title:{display:true,text:'HR bpm',color:CS.t3,font:{size:10}} }
+    }}
+  });
+
+  // ── CHART 2: Run pace ──
+  const paceMin = Math.min(...mRunPace.filter(v=>v)) - 0.3;
+  const paceMax = Math.max(...mRunPace.filter(v=>v)) + 0.3;
+  mkChart('c-pace', {
+    type:'line',
+    data:{
+      labels:mLabels,
+      datasets:[
+        { label:'Avg pace', data:mRunPace, borderColor:CS.amber, backgroundColor:'rgba(240,165,0,0.08)', borderWidth:2.5, pointRadius:5, pointBackgroundColor:CS.amber, fill:true, tension:0.4, spanGaps:true },
+        { label:'70.3 run target (6:10)', data:mLabels.map(()=>6.17), borderColor:'rgba(0,212,170,0.4)', borderDash:[5,4], borderWidth:1.5, pointRadius:0, fill:false }
+      ]
+    },
+    options:{ ...baseOpts(), scales:{
+      x:{ ticks:{color:CS.t3,font:{size:10}}, grid:{color:CS.grid} },
+      y:{ reverse:true, min:paceMin, max:paceMax, ticks:{ color:CS.t3, font:{size:10}, callback:v=>fmtPace(v) }, grid:{color:CS.grid}, title:{display:true,text:'min/km (↓ faster)',color:CS.t3,font:{size:10}} }
+    }}
+  });
+
+  // ── CHART 3: Long run HR audit ──
+  const longRuns = runs2026.filter(a => distKm(a) >= 12 && hr(a) > 0).slice(-10);
+  const lrLabels = longRuns.map(a => `${fmtDate(actDate(a))}\n${distKm(a).toFixed(1)}km`);
+  const lrHRs    = longRuns.map(a => Math.round(hr(a)));
+  mkChart('c-lr', {
+    data:{
+      labels:lrLabels,
+      datasets:[
+        { type:'bar', label:'Long run HR', data:lrHRs, backgroundColor:lrHRs.map(h => h <= 145 ? 'rgba(0,184,153,0.7)' : h <= 148 ? CS.amber : CS.red), borderRadius:4 },
+        { type:'line', label:'Target HR (145)', data:lrLabels.map(()=>145), borderColor:'rgba(61,214,140,0.55)', borderDash:[5,4], borderWidth:2, pointRadius:0, fill:false }
+      ]
+    },
+    options:{ ...baseOpts('HR bpm'), scales:{
+      x:{ ticks:{color:CS.t3,font:{size:9},maxRotation:0}, grid:{color:CS.grid} },
+      y:{ min:125, max:175, ticks:{color:CS.t3,font:{size:10}}, grid:{color:CS.grid} }
+    }}
+  });
+
+  // ── CHART 4: Swim volume + pace ──
+  const swimMonths = allMonths.filter(k => mSwimM[allMonths.indexOf(k)] > 0);
+  const swIdx = swimMonths.map(k => allMonths.indexOf(k));
+  mkChart('c-swim', {
+    data:{
+      labels: swimMonths.map(k=>monthLabel(k)),
+      datasets:[
+        { type:'bar', label:'Swim volume (m)', data:swIdx.map(i=>mSwimM[i]), backgroundColor:barColours(swIdx.map(i=>mSwimM[i]),'rgba(0,212,170,0.65)','rgba(61,84,112,0.5)'), borderRadius:4, yAxisID:'y' },
+        { type:'line', label:'Avg pace /100m', data:swIdx.map(i=>mSwimPace[i]), borderColor:CS.teal, backgroundColor:'rgba(0,212,170,0.08)', borderWidth:2.5, pointRadius:4, pointBackgroundColor:CS.teal, fill:false, tension:0.3, yAxisID:'y2', spanGaps:true },
+        { type:'line', label:'Race target (2:22)', data:swimMonths.map(()=>2.37), borderColor:'rgba(61,214,140,0.4)', borderDash:[5,4], borderWidth:1.5, pointRadius:0, fill:false, yAxisID:'y2' }
+      ]
+    },
+    options:{ ...baseOpts(), scales:{
+      x:{ ticks:{color:CS.t3,font:{size:10}}, grid:{color:CS.grid} },
+      y:{ position:'left', ticks:{color:CS.t3,font:{size:10}}, grid:{color:CS.grid}, title:{display:true,text:'metres',color:CS.t3,font:{size:10}} },
+      y2:{ position:'right', min:1.8, max:3.0, reverse:true, ticks:{ color:CS.t3, font:{size:10}, callback:v=>fmtPace(v) }, grid:{display:false}, title:{display:true,text:'min/100m (↓ faster)',color:CS.t3,font:{size:10}} }
+    }}
+  });
+
+  // ── CHART 5: Recent swim pace sessions ──
+  const recentSwims = swims2026.filter(a => swimPace(a) > 1.5 && swimPace(a) < 5).slice(-12);
+  mkChart('c-swimp', {
+    type:'line',
+    data:{
+      labels: recentSwims.map(a => fmtDate(actDate(a))),
+      datasets:[
+        { label:'Pace /100m', data:recentSwims.map(a=>+swimPace(a).toFixed(2)),
+          borderColor:CS.teal, backgroundColor:'rgba(0,212,170,0.07)', borderWidth:2, pointRadius:4,
+          pointBackgroundColor:recentSwims.map(a => swimPace(a) <= 2.37 ? CS.green : swimPace(a) <= 2.50 ? CS.amber : CS.red),
+          fill:true, tension:0.3 },
+        { label:'Race target (2:22)', data:recentSwims.map(()=>2.37), borderColor:'rgba(61,214,140,0.45)', borderDash:[5,4], borderWidth:1.5, pointRadius:0, fill:false }
+      ]
+    },
+    options:{ ...baseOpts(), scales:{
+      x:{ ticks:{color:CS.t3,font:{size:9},maxRotation:45}, grid:{color:CS.grid} },
+      y:{ reverse:true, min:1.8, max:3.0, ticks:{ color:CS.t3, font:{size:10}, callback:v=>fmtPace(v) }, grid:{color:CS.grid}, title:{display:true,text:'min/100m (↓ faster)',color:CS.t3,font:{size:10}} }
+    }}
+  });
+
+  // ── CHART 6: Bike volume ──
+  mkChart('c-bike', {
+    type:'bar',
+    data:{ labels:mLabels, datasets:[{ label:'Bike km', data:mBikeKm, backgroundColor:barColours(mBikeKm,'rgba(61,214,140,0.65)','rgba(61,84,112,0.5)'), borderRadius:4 }] },
+    options:{ ...baseOpts('km'), plugins:{legend:{display:false}}, scales:{
+      x:{ ticks:{color:CS.t3,font:{size:10}}, grid:{color:CS.grid} },
+      y:{ ticks:{color:CS.t3,font:{size:10}}, grid:{color:CS.grid} }
+    }}
+  });
+
+  // ── CHART 7: Radar — readiness ──
+  mkChart('c-radar', {
+    type:'radar',
+    data:{
+      labels:['Swim distance','Swim pace','Bike volume','Bike quality','Run volume','Run HR discipline','Race experience','Nutrition prep'],
+      datasets:[
+        { label:'Current', data:[7,6.5,7.5,5,7,2,5,4], borderColor:CS.teal, backgroundColor:'rgba(0,212,170,0.12)', borderWidth:2, pointBackgroundColor:CS.teal, pointRadius:4 },
+        { label:'Target by race day', data:[9,8,8,7,8,8,8,8], borderColor:'rgba(61,214,140,0.35)', backgroundColor:'rgba(61,214,140,0.04)', borderWidth:1.5, borderDash:[4,3], pointBackgroundColor:'rgba(61,214,140,0.5)', pointRadius:3 }
+      ]
+    },
+    options:{ responsive:true, maintainAspectRatio:true,
+      plugins:{ legend:{ display:true, labels:{color:CS.t2,font:{size:11},boxWidth:10} }, tooltip:{ backgroundColor:'#0e1c2e', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, titleColor:'#eef4ff', bodyColor:CS.t2 } },
+      scales:{ r:{ min:0, max:10, ticks:{color:CS.t3,font:{size:9},stepSize:2,backdropColor:'transparent'}, grid:{color:CS.grid}, angleLines:{color:'rgba(255,255,255,0.08)'}, pointLabels:{color:CS.t2,font:{size:10}} } }
+    }
+  });
+
+  // Update season totals in progress tab
+  const totRunKm  = runs2026.reduce((s,a)  => s+distKm(a),0).toFixed(0);
+  const totSwimKm = (swims2026.reduce((s,a) => s+distM(a),0)/1000).toFixed(1);
+  const totBikeKm = rides2026.reduce((s,a) => s+distKm(a),0).toFixed(0);
+  const el = document.getElementById('perf-totals');
+  if (el) el.innerHTML = `
+    <div class="stat"><div class="stat-val c-green">${totRunKm}</div><div class="stat-lbl">Run km</div><div class="stat-sub">${runs2026.length} sessions 2026</div></div>
+    <div class="stat"><div class="stat-val c-teal">${totSwimKm}</div><div class="stat-lbl">Swim km</div><div class="stat-sub">${swims2026.length} sessions 2026</div></div>
+    <div class="stat"><div class="stat-val c-amber">${totBikeKm}</div><div class="stat-lbl">Bike km</div><div class="stat-sub">${rides2026.length} sessions 2026</div></div>`;
+}
+
+function buildFromStatic() {
+  // Fallback static charts (identical to previous version) if sheet unavailable
+  buildFromLive(); // will just have empty ACTS — charts will be empty but won't crash
+}
+
+// ══════════════════════════════════════════════════════
+//  COACH AI CHAT  — injects live data every message
+// ══════════════════════════════════════════════════════
+
+const SYS_BASE = `You are Coach AI — a direct, expert triathlon coach embedded in Mehdi Robati's personal dashboard. You have live access to his latest Strava activities via his Google Sheet, provided in LIVE DATA below. Always use that data first when answering about recent sessions, "yesterday", "this week", "last session" etc.
+
+ATHLETE: Mehdi Robati, 40, Iranian-Australian, Surry Hills Sydney.
+A-RACE: Ironman 70.3 Port Macquarie, 18 Oct 2026 — 1.9km swim / 90km bike / 21.1km run. Zone 4 Violet cap. Goal: Finish Strong.
+
+FITNESS BASELINE (Jun 2026):
+- Swim: 2,100m sessions at 2:27–2:32/100m real pace. intervals.icu shows 2:00 — pool length artifact, ignore.
+- Bike: daily commute Surry Hills↔Barangaroo + Zwift/Wahoo KICKR. No outdoor power meter. Longest ride 3.5hr.
+- Run: 8–10km lunch runs typical. Long runs to 21.2km (Kiama 7 Jun). CHRONIC PROBLEM: 39/46 runs in 2026 above HR 148. Long run target HR<145 — never achieved in training.
+
+INJURY: Right knee — lateral meniscus complex tear (horizontal+vertical), low-grade LCL sprain, popliteus tendinosis. Protocol: ice after hard runs, collagen+VitC 30–60min pre-run, conservative volume. Stop if sharp lateral pain, swelling, or clicking.
+
+WEEKLY STRUCTURE: Mon commute HR<120 · Tue swim+easy run HR<145 · Wed Kickr Z2 HR 130–145 · Thu swim+easy run HR<145 · Fri FULL REST · Sat long ride or long run alternating · Sun brick or easy Zwift Z1.
+
+RACE TARGETS: S2S 11km (19 Jul) sub-63min; City2Surf 14km (9 Aug) 5:45–5:55/km; Beach2Beach HM (23 Aug) sub-1:52; Three Bridges HM (27 Sep) sub-1:48; 70.3 bike HR 140–148; 70.3 run 6:00–6:15/km walk every aid station.
+
+NUTRITION: 6–8g/kg carbs · 1.6–1.8g/kg protein · 3–4L water · PH1000 must test in training · 60–80g carbs/hr from 45min bike / km10+ run · Omega-3 daily · Collagen+VitC pre-run · Magnesium glycinate at night.
+
+STYLE: Direct, specific, honest. Concrete numbers. 3–6 sentences usually enough. Farsi welcome. Never say stop training unless genuine medical red flag.`;
+
+function buildLiveContext() {
+  const acts = window.ACTS;
+  if (!acts.length) return '\n\nLIVE DATA: Sheet not yet loaded.';
+
+  const today = new Date();
+  const mon = new Date(today);
+  mon.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  mon.setHours(0,0,0,0);
+
+  const yesterday = new Date(today); yesterday.setDate(today.getDate()-1);
+  yesterday.setHours(0,0,0,0);
+  const yEnd = new Date(yesterday); yEnd.setHours(23,59,59);
+
+  const recent = [...acts].reverse().slice(0, 30);
+
+  const fmt = a => {
+    const d = actDate(a);
+    if (!d) return null;
+    const type = actType(a);
+    const isYest = d >= yesterday && d <= yEnd;
+    const isToday = d >= new Date(today.setHours(0,0,0,0));
+    const dayTag = isToday ? '[TODAY]' : isYest ? '[YESTERDAY]' : fmtDate(d);
+    let line = `${dayTag} ${type.toUpperCase()} "${a['Activity Name']||type}"`;
+    if (isSwim(a))      line += ` | ${Math.round(distM(a))}m | ${movMin(a).toFixed(0)}min | pace ${fmtPace(swimPace(a))}/100m`;
+    else if (isRide(a)) { line += ` | ${distKm(a).toFixed(1)}km | ${movMin(a).toFixed(0)}min`; if(hr(a))line+=` | HR ${Math.round(hr(a))}`; if(flt(a['Average Watts']))line+=` | ${Math.round(flt(a['Average Watts']))}W`; if(a['Commute']==='TRUE')line+=' [commute]'; }
+    else if (isRun(a))  { line += ` | ${distKm(a).toFixed(1)}km | ${movMin(a).toFixed(0)}min | pace ${fmtPace(paceDecimal(a))}/km`; if(hr(a))line+=` | HR ${Math.round(hr(a))}${hr(a)>145?' ⚠ABOVE TARGET':' ✓'}`; }
+    return line;
+  };
+
+  const lines = recent.map(fmt).filter(Boolean).join('\n');
+  const syncTime = window.LAST_SYNC ? window.LAST_SYNC.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}) : 'unknown';
+  return `\n\nLIVE DATA (fetched ${syncTime} · ${acts.length} total activities in sheet):\n${lines}\n\nToday is ${today.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}.`;
+}
+
+let history = [];
+
+function openChat() {
+  document.getElementById('chat-drawer').classList.add('open');
+  document.getElementById('fab').style.display = 'none';
+  scrollM();
+  // Always ensure data is fresh when chat opens
+  (window._ensureDataLoaded || ensureDataLoaded || (async()=>{}))().then(() => {
+    updateChatStatus();
+    // Update the welcome message if it's still the default
+    const msgs = document.getElementById('chat-msgs');
+    const first = msgs.querySelector('.msg-bubble');
+    if (first && first.textContent.includes('Connecting')) {
+      first.textContent = window.ACTS.length
+        ? `سلام Mehdi. I have your latest ${window.ACTS.length} activities loaded. Ask me anything — "what did I do yesterday?", pacing, knee, nutrition, all of it.`
+        : `سلام Mehdi. Sheet is loading — ask your question and I will include live data when I respond.`;
+    }
+    setTimeout(() => document.getElementById('chat-input').focus(), 100);
+  });
+}
+function closeChat() {
+  document.getElementById('chat-drawer').classList.remove('open');
+  document.getElementById('fab').style.display = 'flex';
+}
+function updateChatStatus() {
+  const sub = document.querySelector('.chat-hsub');
+  if (!sub) return;
+  if (window.LAST_SYNC && window.ACTS.length) {
+    sub.textContent = `✓ ${window.ACTS.length} activities live · ${window.LAST_SYNC.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'})}`;
+    sub.style.color = 'var(--teal)';
+  } else {
+    sub.textContent = 'Connecting to sheet…';
+    sub.style.color = 'var(--amber)';
+  }
+}
+function sq(t) { document.getElementById('chat-input').value = t; sendMsg(); }
+async function sendMsg() {
+  const el = document.getElementById('chat-input');
+  const text = el.value.trim(); if (!text) return;
+  el.value = ''; el.style.height = 'auto';
+  document.getElementById('qwrap').style.display = 'none';
+  addMsg('user', text);
+  history.push({ role:'user', content:text });
+  const tid = addTyping();
+  document.getElementById('send-btn').style.opacity = '0.4';
+  try {
+    // Ensure data is loaded before every message
+    await ensureDataLoaded();
+    const sys = SYS_BASE + buildLiveContext();
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ model:'claude-sonnet-4-6', max_tokens:1000, system:sys, messages:history })
+    });
+    const d = await r.json(); removeEl(tid);
+    const reply = d.content?.[0]?.text || 'Connection issue — try again.';
+    addMsg('ai', reply);
+    history.push({ role:'assistant', content:reply });
+  } catch(e) { removeEl(tid); addMsg('ai','Connection issue. Check internet and try again.'); }
+  document.getElementById('send-btn').style.opacity = '1';
+}
+function addMsg(role, text) {
+  const c = document.getElementById('chat-msgs'), isAI = role==='ai';
+  const d = document.createElement('div'); d.className = 'msg '+role;
+  const av = document.createElement('div'); av.className = 'msg-av '+role; av.textContent = isAI?'🏊':'M';
+  const b = document.createElement('div'); b.className = 'msg-bubble'; b.textContent = text;
+  d.appendChild(av); d.appendChild(b); c.appendChild(d); scrollM();
+}
+function addTyping() {
+  const c = document.getElementById('chat-msgs'), id = 'tp'+Date.now();
+  const d = document.createElement('div'); d.id = id; d.className = 'msg ai';
+  d.innerHTML = `<div class="msg-av ai">🏊</div><div class="msg-bubble"><div class="tdots"><span></span><span></span><span></span></div></div>`;
+  c.appendChild(d); scrollM(); return id;
+}
+function removeEl(id) { const e = document.getElementById(id); if(e) e.remove(); }
+function scrollM() { const c = document.getElementById('chat-msgs'); setTimeout(()=>c.scrollTop=c.scrollHeight,40); }
+
+// ══════════════════════════════════════════════════════
+//  BOOT — fetch on page load, auto-refresh every 15 min
+// ══════════════════════════════════════════════════════
+// Register as window globals so early-loaded scripts can call them
+window._fetchAndRender  = fetchAndRender;
+window._rebuildCharts   = rebuildCharts;
+window._updateChatStatus = updateChatStatus;
+window._ensureDataLoaded = ensureDataLoaded;
+
+fetchAndRender();
+setInterval(fetchAndRender, 15 * 60 * 1000);
+</script>
+</body>
+</html>
