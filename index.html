@@ -608,7 +608,8 @@ body{background:var(--bg);color:var(--t1);font-family:-apple-system,'SF Pro Text
 <style>
 .perf-shdr{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
 .perf-shdr:first-of-type{margin-top:0}
-.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.chart-card canvas{display:block;width:100%!important;max-height:260px}
 .chart-card canvas{display:block;width:100%!important}
 .chart-title{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:4px}
 .chart-sub{font-size:11px;color:var(--t3);margin-bottom:14px}
@@ -649,14 +650,14 @@ body{background:var(--bg);color:var(--t1);font-family:-apple-system,'SF Pro Text
   <div class="chart-card">
     <div class="chart-title">Monthly run km (bars) vs avg HR (line)</div>
     <div class="chart-sub">HR has flatlined at 155–162 all year despite volume doubling — the aerobic base is not developing</div>
-    <canvas id="c-run" height="200"></canvas>
+    <canvas id="c-run" height="160"></canvas>
   </div>
 
   <!-- CHART 2: Run pace trend -->
   <div class="chart-card">
     <div class="chart-title">Monthly avg pace min/km — improving, but at too high a cost</div>
     <div class="chart-sub">Pace has improved from 6:32 → 5:47/km. But every second saved came with HR well above Z2 target.</div>
-    <canvas id="c-pace" height="160"></canvas>
+    <canvas id="c-pace" height="140"></canvas>
   </div>
 
   <!-- LONG RUN HR AUDIT visual -->
@@ -664,7 +665,7 @@ body{background:var(--bg);color:var(--t1);font-family:-apple-system,'SF Pro Text
   <div class="chart-card">
     <div class="chart-title">Every bar = one long run · green line = HR 145 target · 0 of 7 on target</div>
     <div class="chart-sub">Target line is at HR 145. Every bar above it is a violation. The April 24 run (HR 148) is the closest you've come.</div>
-    <canvas id="c-lr" height="200"></canvas>
+    <canvas id="c-lr" height="160"></canvas>
   </div>
 
   <!-- LONG RUN detail bars -->
@@ -688,14 +689,14 @@ body{background:var(--bg);color:var(--t1);font-family:-apple-system,'SF Pro Text
   <div class="chart-card">
     <div class="chart-title">Monthly swim volume (bars, metres) vs avg pace (line, min/100m)</div>
     <div class="chart-sub">May was your best swim month by far — 16,100m, 10 sessions. June has fallen back. Build back to 2×/week.</div>
-    <canvas id="c-swim" height="200"></canvas>
+    <canvas id="c-swim" height="160"></canvas>
   </div>
 
   <!-- CHART 4: Swim pace session trend -->
   <div class="chart-card">
     <div class="chart-title">Swim pace per session — last 12 (min/100m, lower = faster)</div>
     <div class="chart-sub">Consistent 2:22–2:32 range. One outlier (1:07, May 29) is a Garmin error — excluded.</div>
-    <canvas id="c-swimp" height="160"></canvas>
+    <canvas id="c-swimp" height="130"></canvas>
   </div>
 
   <!-- CHART 5: Bike volume -->
@@ -703,7 +704,7 @@ body{background:var(--bg);color:var(--t1);font-family:-apple-system,'SF Pro Text
   <div class="chart-card">
     <div class="chart-title">Monthly bike km — commute dominated, but no HR data on outdoor rides</div>
     <div class="chart-sub">Strong volume base. Without HR/power data, quality is unknown. Fix: Garmin on every ride.</div>
-    <canvas id="c-bike" height="160"></canvas>
+    <canvas id="c-bike" height="120"></canvas>
   </div>
 
   <!-- CHART 6: Readiness radar -->
@@ -711,10 +712,32 @@ body{background:var(--bg);color:var(--t1);font-family:-apple-system,'SF Pro Text
   <div class="chart-card">
     <div class="chart-title">Current readiness score by discipline</div>
     <div class="chart-sub">Scores from 0–10. Run score held back by HR discipline, not fitness.</div>
-    <canvas id="c-radar" height="220"></canvas>
+    <canvas id="c-radar" height="260"></canvas>
   </div>
 
   <div class="notice n-red"><span class="ni">🔴</span><div><b>The one number that hasn't moved all year</b> Avg run HR: 155–162 every single month. Everything else is improving. Fix this and the run score goes from 6 to 8.</div></div>
+
+  <!-- Radar explainer -->
+  <div class="card" style="margin-top:4px">
+    <div class="card-label">Readiness dimensions explained · tap chart points for details</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr>
+        <th style="text-align:left;color:var(--t3);padding:0 8px 8px 0;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700">Dimension</th>
+        <th style="text-align:left;color:var(--t3);padding:0 8px 8px 0;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700">Now</th>
+        <th style="text-align:left;color:var(--t3);padding:0 0 8px 0;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700">What it measures</th>
+      </tr></thead>
+      <tbody>
+        <tr><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#f0f0f0;font-weight:600">Swim distance</td><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--teal);font-weight:700">7</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#888">Sessions at 2,100m. Race = 1,900m. Nearly there.</td></tr>
+        <tr><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#f0f0f0;font-weight:600">Swim pace</td><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--amber);font-weight:700">6.5</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#888">Target 2:22/100m. Currently 2:27–2:32.</td></tr>
+        <tr><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#f0f0f0;font-weight:600">Bike volume</td><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--teal);font-weight:700">7.5</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#888">Strong via daily commute + Zwift. 90km race distance covered.</td></tr>
+        <tr><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#f0f0f0;font-weight:600">Bike quality</td><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--red);font-weight:700">5</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#888">No HR on outdoor rides. Can't verify effort level.</td></tr>
+        <tr><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#f0f0f0;font-weight:600">Run volume</td><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--teal);font-weight:700">7</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#888">Weekly km adequate. Long runs up to 21km.</td></tr>
+        <tr><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#f0f0f0;font-weight:600">Run HR discipline</td><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--red);font-weight:700">2 ⚠</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#888">Long runs must be HR&lt;145. 0 of 7 achieved. Biggest risk.</td></tr>
+        <tr><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#f0f0f0;font-weight:600">Race experience</td><td style="padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--amber);font-weight:700">5</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:#888">Kiama done. 4 more B-races build toward Oct.</td></tr>
+        <tr><td style="padding:8px 8px 8px 0;border-bottom:none;color:#f0f0f0;font-weight:600">Nutrition prep</td><td style="padding:8px 8px 8px 0;border-bottom:none;color:var(--red);font-weight:700">4</td><td style="padding:8px 0;border-bottom:none;color:#888">PH1000 not yet tested in training. Race nutrition must be practised.</td></tr>
+      </tbody>
+    </table>
+  </div>
 
 </div>
 
@@ -1342,16 +1365,16 @@ const CS = {
 
 function baseOpts(yTitle) {
   return {
-    responsive:true, maintainAspectRatio:true,
+    responsive:true, maintainAspectRatio:false,
     interaction:{ mode:'index', intersect:false },
     plugins:{
-      legend:{ display:true, labels:{ color:CS.t2, font:{size:11}, boxWidth:10, padding:12 } },
-      tooltip:{ backgroundColor:'#0e1c2e', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, titleColor:'#eef4ff', bodyColor:CS.t2, padding:10 }
+      legend:{ display:true, labels:{ color:CS.t2, font:{size:10}, boxWidth:8, padding:8 } },
+      tooltip:{ backgroundColor:'#141414', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, titleColor:'#f0f0f0', bodyColor:CS.t2, padding:8, titleFont:{size:11}, bodyFont:{size:11} }
     },
     scales:{
-      x:{ ticks:{ color:CS.t3, font:{size:10} }, grid:{ color:CS.grid } },
-      y:{ ticks:{ color:CS.t3, font:{size:10} }, grid:{ color:CS.grid },
-          title: yTitle ? { display:true, text:yTitle, color:CS.t3, font:{size:10} } : undefined }
+      x:{ ticks:{ color:CS.t3, font:{size:9}, maxRotation:30 }, grid:{ color:CS.grid } },
+      y:{ ticks:{ color:CS.t3, font:{size:9} }, grid:{ color:CS.grid },
+          title: yTitle ? { display:true, text:yTitle, color:CS.t3, font:{size:9} } : undefined }
     }
   };
 }
@@ -1520,9 +1543,40 @@ function buildFromLive() {
         { label:'Target by race day', data:[9,8,8,7,8,8,8,8], borderColor:'rgba(61,214,140,0.35)', backgroundColor:'rgba(61,214,140,0.04)', borderWidth:1.5, borderDash:[4,3], pointBackgroundColor:'rgba(61,214,140,0.5)', pointRadius:3 }
       ]
     },
-    options:{ responsive:true, maintainAspectRatio:true,
-      plugins:{ legend:{ display:true, labels:{color:CS.t2,font:{size:11},boxWidth:10} }, tooltip:{ backgroundColor:'#0e1c2e', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, titleColor:'#eef4ff', bodyColor:CS.t2 } },
-      scales:{ r:{ min:0, max:10, ticks:{color:CS.t3,font:{size:9},stepSize:2,backdropColor:'transparent'}, grid:{color:CS.grid}, angleLines:{color:'rgba(255,255,255,0.08)'}, pointLabels:{color:CS.t2,font:{size:10}} } }
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{ display:true, labels:{color:CS.t2,font:{size:10},boxWidth:8,padding:8} },
+        tooltip:{
+          backgroundColor:'#141414', borderColor:'rgba(255,255,255,0.12)',
+          borderWidth:1, titleColor:'#f0f0f0', bodyColor:CS.t2,
+          padding:12, titleFont:{size:12,weight:'bold'}, bodyFont:{size:11},
+          callbacks:{
+            title: ctx => ['Swim distance','Swim pace','Bike volume','Bike quality','Run volume','Run HR discipline','Race experience','Nutrition prep'][ctx[0].dataIndex],
+            label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}/10`,
+            afterBody: ctx => {
+              const notes = [
+                'Sessions at 2,100m. Race distance is 1,900m — nearly there.',
+                'Currently 2:27–2:32/100m. Target race pace is 2:20–2:25.',
+                'High volume via daily commute + Zwift. 90km race distance well covered.',
+                'No HR on outdoor rides — cannot verify quality. Fix: wear Garmin every ride.',
+                'Weekly km adequate. Long runs up to 21km. Volume is not the problem.',
+                '0 of 7 long runs at target HR<145. This is the single biggest risk to the race.',
+                'Kiama done. 4 more B-races (S2S, City2Surf, B2B, Three Bridges) build toward Oct.',
+                'PH1000 not yet tested in training. Race nutrition must be practised before October.'
+              ];
+              return ['', notes[ctx[0].dataIndex]];
+            }
+          }
+        }
+      },
+      scales:{ r:{
+        min:0, max:10,
+        ticks:{color:CS.t3,font:{size:9},stepSize:2,backdropColor:'transparent'},
+        grid:{color:CS.grid},
+        angleLines:{color:'rgba(255,255,255,0.07)'},
+        pointLabels:{color:CS.t2,font:{size:10},padding:8}
+      }}
     }
   });
 
